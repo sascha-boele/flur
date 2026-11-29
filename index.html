@@ -691,7 +691,7 @@ html.dark .md{background:rgba(255,255,255,.05)}
 {
 const $=id=>document.getElementById(id);
 // Selbst-Update: alle 2 Minuten prüfen, ob auf GitHub eine neue Version liegt
-const BUILD='77';
+const BUILD='78';
 setInterval(async()=>{try{const t=await (await fetch('./index.html?t='+Date.now(),{cache:'no-store'})).text();
   const m=t.match(/const BUILD='([^']+)'/);if(m&&m[1]!==BUILD){const u=new URL(location.href);u.searchParams.set('v',m[1]);location.replace(u.href);}}catch(e){}},120000);
 const pad=n=>String(n).padStart(2,'0');
@@ -1263,6 +1263,13 @@ const XMAS=[
 $('shoplink').addEventListener('click',()=>openShopList());
 $('paintlink').addEventListener('click',()=>$('paintopen').click());
 setInterval(()=>{const n=(shopList||[]).length;$('shopcnt').textContent=n?n:'';},2000);
+
+// Einmalig eine vorbereitete Notiz übernehmen (erscheint wie selbst gemalt in der Notizen-Kachel)
+(()=>{const NOTE={id:'advent-2026-1',src:'notiz-advent.jpg'};if(ls.get('flurnoteid')===NOTE.id)return;
+  const im=new Image();im.onload=()=>{try{const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;
+    const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0);
+    ls.set('flurpaint',c.toDataURL('image/jpeg',.88));ls.set('flurnoteid',NOTE.id);pThumb();}catch(e){}};
+  im.src=NOTE.src+'?v='+NOTE.id;})();
 
 // Spotify: Wiedergabe auf ein anderes Gerät übertragen
 (()=>{const M=document.getElementById('devmodal'),L=document.getElementById('devlist');
