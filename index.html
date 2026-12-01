@@ -505,6 +505,17 @@ html.dark .md{background:rgba(255,255,255,.05)}
 .hlink em{font-style:normal;background:var(--y);color:#fff;border-radius:calc(1.2*var(--u));padding:0 calc(.8*var(--u));font-size:.85em;font-weight:700}
 .hlink em:empty{display:none}
 .hlink:active{background:rgba(255,255,255,.6)}
+
+/* Schwebende Kerzen */
+.xfx .cdl{overflow:visible}
+.xfx .cbob{animation:cbob 3.6s ease-in-out infinite alternate;transform-box:view-box;transform-origin:0 0}
+@keyframes cbob{from{transform:translateY(-4px)}to{transform:translateY(5px)}}
+.xfx .cfl{transform-box:fill-box;transform-origin:50% 100%;animation:cfl .18s ease-in-out infinite alternate}
+@keyframes cfl{0%{transform:scale(1,1) skewX(0)}50%{transform:scale(.94,1.06) skewX(3deg)}100%{transform:scale(1.04,.95) skewX(-3deg)}}
+.xfx .cglow{animation:cglow 1.6s ease-in-out infinite alternate}
+@keyframes cglow{from{opacity:.75}to{opacity:1}}
+.xfx .csm{animation:csm 3s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes csm{0%{opacity:0;transform:translateY(4px) scaleY(.7)}40%{opacity:.5}100%{opacity:0;transform:translateY(-10px) scaleY(1.1)}}
 </style>
 </head>
 <body>
@@ -693,7 +704,7 @@ html.dark .md{background:rgba(255,255,255,.05)}
 {
 const $=id=>document.getElementById(id);
 // Selbst-Update: alle 2 Minuten prüfen, ob auf GitHub eine neue Version liegt
-const BUILD='79';
+const BUILD='80';
 setInterval(async()=>{try{const t=await (await fetch('./index.html?t='+Date.now(),{cache:'no-store'})).text();
   const m=t.match(/const BUILD='([^']+)'/);if(m&&m[1]!==BUILD){const u=new URL(location.href);u.searchParams.set('v',m[1]);location.replace(u.href);}}catch(e){}},120000);
 const pad=n=>String(n).padStart(2,'0');
@@ -1387,7 +1398,32 @@ const WALKER = `<svg viewBox="0 0 120 92">${DEER(WALKLEGS)}${NOSE(true)}</svg>`;
   let busy=false;
   const sparkle=(x,y)=>{const p=document.createElement('i');p.className='xsp';p.style.left=x+'px';p.style.top=y+'px';fx.appendChild(p);
     p.animate([{opacity:1,transform:'translate(-50%,-50%) scale(1)'},{opacity:0,transform:`translate(${-30-Math.random()*30}px,${10+Math.random()*25}px) scale(.2)`}],{duration:1400,easing:'ease-out'}).onfinish=()=>p.remove();};
+  // Schwebende Adventskerzen (wie in der großen Halle) – so viele brennen, wie Advente schon waren
+  const advLit=()=>{const d=new Date(),y=d.getMonth()===0?d.getFullYear()-1:d.getFullYear(),d24=new Date(y,11,24);
+    const a4=new Date(y,11,24-d24.getDay());let n=0;for(let k=3;k>=0;k--){const a=new Date(a4);a.setDate(a4.getDate()-7*k);if(d>=a)n++;}return n;};
+  const CANDLE=(lit,i)=>`<svg viewBox="-30 -70 60 230" class="cdl${lit?' lit':''}"><defs>
+     <linearGradient id="cw${i}" x1="0" x2="1"><stop offset="0" stop-color="#e9dcc2"/><stop offset=".35" stop-color="#fffaf0"/><stop offset="1" stop-color="#d8c7a6"/></linearGradient>
+     <radialGradient id="cg${i}"><stop offset="0" stop-color="#fff3b0" stop-opacity=".95"/><stop offset=".35" stop-color="#ffc861" stop-opacity=".45"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient>
+     <radialGradient id="cf${i}" cx="50%" cy="70%" r="60%"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#ffe680"/><stop offset=".75" stop-color="#ff9a2e"/><stop offset="1" stop-color="#e8452c"/></radialGradient></defs>
+    <g class="cbob">${lit?`<circle class="cglow" cx="0" cy="-22" r="46" fill="url(#cg${i})"/>`:''}
+     <path d="M-12 0 Q-12 -4 0 -4 Q12 -4 12 0 L11 150 Q0 156 -11 150Z" fill="url(#cw${i})"/>
+     <path d="M-12 0 Q-12 -4 0 -4 Q12 -4 12 0 L12 4 Q9 5 8 14 Q7 20 5 14 Q4 6 0 6 Q-4 6 -6 18 Q-7 26 -9 18 Q-10 6 -12 5Z" fill="#fffdf6"/>
+     <path d="M-6 30 L-6 120" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".7"/>
+     <path d="M0 -4 Q1 -10 0 -14" stroke="#2b2118" stroke-width="2" fill="none" stroke-linecap="round"/>
+     ${lit?`<g class="cfl"><path d="M0 -50 Q9 -30 7 -20 Q5 -11 0 -11 Q-5 -11 -7 -20 Q-9 -30 0 -50Z" fill="url(#cf${i})"/><path d="M0 -33 Q3 -24 2 -19 Q1 -15 0 -15 Q-1 -15 -2 -19 Q-3 -24 0 -33Z" fill="#fffef0"/></g>`
+      :''}
+    </g></svg>`;
+  const runCandles=()=>{const W=scr.clientWidth,H=scr.clientHeight,lit=advLit();fx.innerHTML='';let left=4;
+    const order=[0,1,2,3].sort(()=>Math.random()-.5);
+    order.forEach((k,j)=>{fx.insertAdjacentHTML('beforeend',CANDLE(k<lit,k));const el=fx.lastElementChild;const h=H*(.17+Math.random()*.05),w=h*60/230;
+      el.style.width=w+'px';el.style.height=h+'px';el.style.top='0';el.style.filter='drop-shadow(0 4px 6px rgba(60,40,20,.25))';
+      el.querySelector('.cbob').style.animationDelay=(-Math.random()*4)+'s';
+      const y0=H*(.08+j*.12+Math.random()*.06),T=24000+Math.random()*5000,dl=j*1600+Math.random()*900;
+      const kf=[];for(let i=0;i<=20;i++){const t=i/20;kf.push({transform:`translate(${-w*1.5+(W+w*3)*t}px,${y0+Math.sin(t*Math.PI*2+j)*H*.04}px) rotate(${Math.sin(t*Math.PI*3+j)*4}deg)`});}
+      const an=el.animate(kf,{duration:T,delay:dl,easing:'linear',fill:'backwards'});
+      an.onfinish=()=>{el.remove();if(!--left){fx.innerHTML='';busy=false;}};});};
   const run=kind=>{if(busy)return;busy=true;const W=scr.clientWidth,H=scr.clientHeight;
+    if(kind==='candles'){if(advLit()<1){busy=false;return run('santa');}runCandles();return;}
     if(kind!=='deer'){fx.innerHTML=SCENE(kind==='snow'?SNOWMAN:SANTA);const el=fx.firstElementChild;el.classList.add('fly');const w=W*.36,h=w*98/330;el.style.width=w+'px';el.style.height=h+'px';el.style.top='0';
       const y0=H*(.10+Math.random()*.16),y1=y0-H*(.04+Math.random()*.06),T=16000;
       const k=[];for(let i=0;i<=24;i++){const t=i/24;k.push({transform:`translate(${-w+(W+w*1.1)*t}px,${y0+(y1-y0)*t+Math.sin(t*Math.PI*4)*H*.015}px) rotate(${-3+Math.cos(t*Math.PI*4)*2}deg)`});}
@@ -1397,7 +1433,7 @@ const WALKER = `<svg viewBox="0 0 120 92">${DEER(WALKLEGS)}${NOSE(true)}</svg>`;
     else{fx.innerHTML=WALKER;const el=fx.firstElementChild;el.classList.add('walk');const h=H*.17,w=h*120/92;el.style.width=w+'px';el.style.height=h+'px';el.style.top=(H-h*.97)+'px';
       const T=26000;el.animate([{transform:`translateX(${-w}px)`},{transform:`translateX(${W*.45}px)`,offset:.45},{transform:`translateX(${W*.45}px)`,offset:.55},{transform:`translateX(${W+w}px)`}],{duration:T,easing:'linear'}).onfinish=()=>{fx.innerHTML='';busy=false;};
       setTimeout(()=>el.classList.add('stand'),T*.45);setTimeout(()=>el.classList.remove('stand'),T*.55);}};
-  const seq=['santa','deer'];let n=0;const pick=()=>seq[n++%seq.length];
+  const seq=['santa','candles','deer','candles'];let n=0;const pick=()=>seq[n++%seq.length];
   const season=()=>{const d=new Date(),m=d.getMonth(),t=d.getDate(),h=d.getHours();return ((m===10&&t>=20)||m===11||(m===0&&t<=6))&&h>=7&&h<23;};
   const sched=ms=>setTimeout(()=>{if(season()&&!document.hidden)run(pick());sched((2+Math.random())*60000);},ms);
   sched((.5+Math.random()*.5)*60000);
