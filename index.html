@@ -534,6 +534,34 @@ html.xmas.dark .wifib,html.xmas.dark .darkb{background:rgba(40,36,32,.95)}
 html.xmas .quote .qwrap{padding-left:calc(4.5*var(--u))}
 html.xmas .quote{padding-bottom:calc(3*var(--u))}
 html.xmas .card{box-shadow:0 1px 0 rgba(255,255,255,.95) inset,0 calc(1.2*var(--u)) calc(4*var(--u)) rgba(80,60,30,.18),0 0 calc(3*var(--u)) rgba(255,200,110,.18)}
+
+/* Weihnachts-Skin: Vorschaubild als Hintergrund, Live-Kacheln passgenau darin */
+html.skin .screen{display:block!important;padding:0!important;background:url(xmas-skin.jpg) center/100% 100% no-repeat!important}
+html.skin .screen .top{position:absolute!important;left:4.30%!important;top:7.38%!important;width:31.78%!important;height:15.00%!important;margin:0!important;grid-area:auto!important;box-sizing:border-box}
+html.skin .screen .radar{position:absolute!important;left:5.48%!important;top:25.24%!important;width:29.63%!important;height:38.93%!important;margin:0!important;grid-area:auto!important;box-sizing:border-box}
+html.skin .screen .cam{position:absolute!important;left:37.26%!important;top:8.81%!important;width:61.78%!important;height:55.83%!important;margin:0!important;grid-area:auto!important;box-sizing:border-box}
+html.skin .screen .np{position:absolute!important;left:5.48%!important;top:68.45%!important;width:29.63%!important;height:27.26%!important;margin:0!important;grid-area:auto!important;box-sizing:border-box}
+html.skin .screen .cal{position:absolute!important;left:37.48%!important;top:68.81%!important;width:13.56%!important;height:26.31%!important;margin:0!important;grid-area:auto!important;box-sizing:border-box}
+html.skin .screen .quote{position:absolute!important;left:52.96%!important;top:68.45%!important;width:44.37%!important;height:29.64%!important;margin:0!important;grid-area:auto!important;box-sizing:border-box}
+html.skin .two,html.skin .mid{display:contents!important}
+html.skin .sp{display:none!important}
+html.skin .card,html.skin .top{background:linear-gradient(180deg,#fbf8f2,#f2eadc)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border:0!important;border-radius:calc(1.4*var(--u))!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.7),0 2px 6px rgba(80,50,20,.18)!important}
+html.skin .top{padding:calc(1*var(--u)) calc(1.6*var(--u))!important;align-content:center}
+html.skin .card::before{display:none!important}
+html.skin .cam{background:#111!important}
+html.skin .np{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:4%!important;background:none!important}
+html.skin .np .card{height:100%}
+html.skin .np .paint.skinnote{background:transparent!important;box-shadow:none!important}
+html.skin .np .paint.skinnote>*{opacity:0}
+html.skin .xsk{position:absolute;pointer-events:none;z-index:3000;display:block}
+html.skin .wifib,html.skin .darkb{z-index:3100;background:rgba(255,250,240,.95);border-radius:50%;padding:calc(.8*var(--u));top:calc(.6*var(--u));box-shadow:0 2px 6px rgba(0,0,0,.25);opacity:1}
+html.skin .wifib{left:calc(.6*var(--u))}html.skin .darkb{right:calc(.6*var(--u))}
+html.skin.dark .screen::before{content:"";position:absolute;inset:0;background:rgba(10,8,6,.45);pointer-events:none}
+html.skin.dark .card,html.skin.dark .top{background:linear-gradient(180deg,rgba(44,40,36,.96),rgba(34,31,28,.96))!important}
+html.skin.dark .xsk{filter:brightness(.8)}
+
+html.skin #qauth{margin-right:calc(10*var(--u))}
+html.skin .quote .qdial{align-self:flex-start;margin-top:calc(2*var(--u))}
 </style>
 </head>
 <body>
@@ -722,7 +750,7 @@ html.xmas .card{box-shadow:0 1px 0 rgba(255,255,255,.95) inset,0 calc(1.2*var(--
 {
 const $=id=>document.getElementById(id);
 // Selbst-Update: alle 2 Minuten prüfen, ob auf GitHub eine neue Version liegt
-const BUILD='83';
+const BUILD='84';
 setInterval(async()=>{try{const t=await (await fetch('./index.html?t='+Date.now(),{cache:'no-store'})).text();
   const m=t.match(/const BUILD='([^']+)'/);if(m&&m[1]!==BUILD){const u=new URL(location.href);u.searchParams.set('v',m[1]);location.replace(u.href);}}catch(e){}},120000);
 const pad=n=>String(n).padStart(2,'0');
@@ -1047,7 +1075,7 @@ $('px').addEventListener('click',()=>$('paintmodal').classList.remove('on'));
 $('pnew').addEventListener('click',()=>{pPush();pClear();});
 $('psave').addEventListener('click',()=>{const r=pc.getBoundingClientRect(),sc=Math.min(1,1000/r.width),o=document.createElement('canvas');
   o.width=Math.round(r.width*sc);o.height=Math.round(r.height*sc);o.getContext('2d').drawImage(pc,0,0,o.width,o.height);
-  ls.set('flurpaint',o.toDataURL('image/jpeg',.85));pThumb();$('paintmodal').classList.remove('on');});
+  ls.set('flurpaint',o.toDataURL('image/jpeg',.85));ls.set('flurnoteuser','1');pThumb();$('paintmodal').classList.remove('on');});
 new ResizeObserver(()=>{if($('paintmodal').classList.contains('on'))pFit(true);}).observe(pc);
 pThumb();
 
@@ -1296,7 +1324,7 @@ $('paintlink').addEventListener('click',()=>$('paintopen').click());
 setInterval(()=>{const n=(shopList||[]).length;$('shopcnt').textContent=n?n:'';},2000);
 
 // Einmalig eine vorbereitete Notiz übernehmen (erscheint wie selbst gemalt in der Notizen-Kachel)
-(()=>{const NOTE={id:'advent-2026-1',src:'notiz-advent.jpg'};if(ls.get('flurnoteid')===NOTE.id)return;
+(()=>{const NOTE={id:'advent-2026-2',src:'notiz-advent2.jpg'};if(ls.get('flurnoteid')===NOTE.id)return;
   const im=new Image();im.onload=()=>{try{const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;
     const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0);
     ls.set('flurpaint',c.toDataURL('image/jpeg',.88));ls.set('flurnoteid',NOTE.id);pThumb();}catch(e){}};
@@ -1463,6 +1491,12 @@ const WALKER = `<svg viewBox="0 0 120 92">${DEER(WALKLEGS)}${NOSE(true)}</svg>`;
 (()=>{const d=new Date(),m=d.getMonth(),t=d.getDate();if(!((m===10&&t>=20)||m===11||(m===0&&t<=6)))return;
   document.documentElement.classList.add('xmas');
   const scr=document.querySelector('.screen');
+  // Skin nach Vorschau: Hintergrundbild + freigestellte Elemente über den Live-Kacheln
+  document.documentElement.classList.add('skin');
+  [['bow',43.70,0.00,15.19,13.81],['bauble',86.96,8.81,7.41,16.31],['snowman',83.63,27.86,15.48,38.10],['qlantern',51.41,84.40,13.11,15.60],['gift',85.85,84.40,13.11,15.60]].forEach(([k,l,t,w,h])=>{const im=document.createElement('img');im.className='xsk';im.src='xd-'+k+'.png';im.alt='';
+    Object.assign(im.style,{left:l+'%',top:t+'%',width:w+'%',height:h+'%'});scr.appendChild(im);});
+  const pn=document.querySelector('.np .paint');const upd=()=>{try{pn.classList.toggle('skinnote',localStorage.getItem('flurnoteuser')!=='1')}catch(e){}};upd();setInterval(upd,3000);
+  if(true)return;
   const R=(a,b)=>a+Math.random()*(b-a);
   const HOLLY=`<svg viewBox="0 0 100 80"><g fill="#1f5e33" stroke="#14421f" stroke-width="1"><path d="M50 44 C38 30 22 30 8 34 l6 5 -7 4 8 3 -5 6 9 0 -2 7 8-4 2 7 6-6 4 5 C40 58 46 52 50 44Z"/><path d="M50 44 C62 30 78 30 92 34 l-6 5 7 4 -8 3 5 6 -9 0 2 7 -8-4 -2 7 -6-6 -4 5 C60 58 54 52 50 44Z"/><path d="M50 44 C46 30 46 16 52 4 l2 8 5-6 0 9 7-3 -3 8 7 1 -6 5 4 6 -8 0 C56 38 53 42 50 44Z"/></g><g stroke="#3f8a55" stroke-width="1.2" fill="none" opacity=".7"><path d="M50 44 C38 36 24 35 12 36"/><path d="M50 44 C62 36 76 35 88 36"/><path d="M50 44 C51 30 51 18 52 8"/></g><g><circle cx="44" cy="48" r="7" fill="#c3171d"/><circle cx="56" cy="49" r="7" fill="#d92026"/><circle cx="50" cy="40" r="7" fill="#b3121a"/><circle cx="42" cy="46" r="2" fill="#fff" opacity=".7"/><circle cx="54" cy="47" r="2" fill="#fff" opacity=".7"/><circle cx="48" cy="38" r="2" fill="#fff" opacity=".7"/></g></svg>`;
   const BOW=`<svg viewBox="0 0 220 140"><defs><linearGradient id="bwr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e0262b"/><stop offset=".6" stop-color="#b3121a"/><stop offset="1" stop-color="#7d0a10"/></linearGradient></defs>
