@@ -516,6 +516,24 @@ html.dark .md{background:rgba(255,255,255,.05)}
 @keyframes cglow{from{opacity:.75}to{opacity:1}}
 .xfx .csm{animation:csm 3s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
 @keyframes csm{0%{opacity:0;transform:translateY(4px) scaleY(.7)}40%{opacity:.5}100%{opacity:0;transform:translateY(-10px) scaleY(1.1)}}
+
+/* Weihnachtsdeko (nur 20.11.–6.1.) */
+html.xmas .xdeco{position:absolute;inset:0;pointer-events:none;z-index:3000}
+.xdeco .xframe{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.xd{position:absolute;pointer-events:none;z-index:6;filter:drop-shadow(0 2px 3px rgba(40,20,0,.3))}
+.xd svg{width:100%;height:100%;display:block;overflow:visible}
+.xl{animation:xtw 2.6s ease-in-out infinite}
+@keyframes xtw{0%{opacity:.35}45%{opacity:1}100%{opacity:.55}}
+@keyframes xswing{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+.xd .lglow{animation:cglow 1.8s ease-in-out infinite alternate}
+.xd .lfl{transform-box:fill-box;transform-origin:50% 100%;animation:cfl .2s ease-in-out infinite alternate}
+html.xmas .card::before{content:"";position:absolute;left:-1px;right:-1px;top:-1px;height:calc(2.8*var(--u));background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20400%2024%27%20preserveAspectRatio%3D%27none%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%270%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%23ffffff%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%23e6edf5%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath%20d%3D%27M0%200%20H400%20V7%20Q393.6%2012.3%20387.1%207.8%20Q381.9%2011.4%20379.3%2015.4%20Q377.5%2018.4%20376.3%2014.4%20Q373.1%207.4%20369.6%208.5%20Q363.1%2010.4%20356.5%207.4%20Q346.5%2011.9%20336.5%206.5%20Q327.7%2014.2%20318.9%208.2%20Q309.8%209.4%20300.8%207.8%20Q294.0%209.2%20287.2%207.4%20Q277.9%2014.3%20268.6%208.8%20Q261.2%2013.8%20253.8%208.8%20Q247.7%2011.6%20244.6%2015.6%20Q242.5%2018.6%20241.1%2014.6%20Q237.4%207.6%20233.3%206.7%20Q222.5%2011.6%20211.7%206.9%20Q203.7%2011.3%20195.6%207.8%20Q187.1%2014.4%20178.6%208.8%20Q168.5%2014.9%20158.3%206.5%20Q148.2%2014.8%20138.0%207.7%20Q128.7%2010.3%20119.4%207.7%20Q112.7%209.4%20106.0%209.0%20Q100.5%2013.8%2094.9%206.5%20Q88.2%2013.6%2081.4%206.1%20Q72.7%209.3%2064.0%207.0%20Q53.8%2014.9%2043.5%209.0%20Q36.6%209.5%2029.8%206.1%20Q23.6%2011.4%2017.4%206.5%20Q12.1%2014.2%206.9%208.9%20Q-3.5%2011.3%200.0%207.6%20Z%27%20fill%3D%27url%28%23g%29%27/%3E%3C/svg%3E") top/100% 100% no-repeat;z-index:5;pointer-events:none;filter:drop-shadow(0 2px 2px rgba(60,80,100,.18))}
+html.xmas .wifib,html.xmas .darkb{z-index:3100;background:rgba(255,250,240,.95);border-radius:50%;padding:calc(.8*var(--u));top:calc(.6*var(--u));box-shadow:0 2px 6px rgba(0,0,0,.25);opacity:1}
+html.xmas .wifib{left:calc(.6*var(--u))}html.xmas .darkb{right:calc(.6*var(--u))}
+html.xmas.dark .wifib,html.xmas.dark .darkb{background:rgba(40,36,32,.95)}
+html.xmas .quote .qwrap{padding-left:calc(4.5*var(--u))}
+html.xmas .quote{padding-bottom:calc(3*var(--u))}
+html.xmas .card{box-shadow:0 1px 0 rgba(255,255,255,.95) inset,0 calc(1.2*var(--u)) calc(4*var(--u)) rgba(80,60,30,.18),0 0 calc(3*var(--u)) rgba(255,200,110,.18)}
 </style>
 </head>
 <body>
@@ -704,7 +722,7 @@ html.dark .md{background:rgba(255,255,255,.05)}
 {
 const $=id=>document.getElementById(id);
 // Selbst-Update: alle 2 Minuten prüfen, ob auf GitHub eine neue Version liegt
-const BUILD='82';
+const BUILD='83';
 setInterval(async()=>{try{const t=await (await fetch('./index.html?t='+Date.now(),{cache:'no-store'})).text();
   const m=t.match(/const BUILD='([^']+)'/);if(m&&m[1]!==BUILD){const u=new URL(location.href);u.searchParams.set('v',m[1]);location.replace(u.href);}}catch(e){}},120000);
 const pad=n=>String(n).padStart(2,'0');
@@ -1439,6 +1457,79 @@ const WALKER = `<svg viewBox="0 0 120 92">${DEER(WALKLEGS)}${NOSE(true)}</svg>`;
   sched((.5+Math.random()*.5)*60000);
   const adv=document.getElementById('advent');if(adv){adv.style.cursor='pointer';adv.addEventListener('click',e=>{e.stopPropagation();run(pick());});}
   window.xmasNow=run;})();
+
+
+// Weihnachtsdeko nach Vorlage: Girlande mit Lichterkette, Schleife, Schneekappen, Kugel, Schneemann, Laternen, Geschenk, Stechpalme
+(()=>{const d=new Date(),m=d.getMonth(),t=d.getDate();if(!((m===10&&t>=20)||m===11||(m===0&&t<=6)))return;
+  document.documentElement.classList.add('xmas');
+  const scr=document.querySelector('.screen');
+  const R=(a,b)=>a+Math.random()*(b-a);
+  const HOLLY=`<svg viewBox="0 0 100 80"><g fill="#1f5e33" stroke="#14421f" stroke-width="1"><path d="M50 44 C38 30 22 30 8 34 l6 5 -7 4 8 3 -5 6 9 0 -2 7 8-4 2 7 6-6 4 5 C40 58 46 52 50 44Z"/><path d="M50 44 C62 30 78 30 92 34 l-6 5 7 4 -8 3 5 6 -9 0 2 7 -8-4 -2 7 -6-6 -4 5 C60 58 54 52 50 44Z"/><path d="M50 44 C46 30 46 16 52 4 l2 8 5-6 0 9 7-3 -3 8 7 1 -6 5 4 6 -8 0 C56 38 53 42 50 44Z"/></g><g stroke="#3f8a55" stroke-width="1.2" fill="none" opacity=".7"><path d="M50 44 C38 36 24 35 12 36"/><path d="M50 44 C62 36 76 35 88 36"/><path d="M50 44 C51 30 51 18 52 8"/></g><g><circle cx="44" cy="48" r="7" fill="#c3171d"/><circle cx="56" cy="49" r="7" fill="#d92026"/><circle cx="50" cy="40" r="7" fill="#b3121a"/><circle cx="42" cy="46" r="2" fill="#fff" opacity=".7"/><circle cx="54" cy="47" r="2" fill="#fff" opacity=".7"/><circle cx="48" cy="38" r="2" fill="#fff" opacity=".7"/></g></svg>`;
+  const BOW=`<svg viewBox="0 0 220 140"><defs><linearGradient id="bwr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e0262b"/><stop offset=".6" stop-color="#b3121a"/><stop offset="1" stop-color="#7d0a10"/></linearGradient></defs>
+    <g stroke="#e3b341" stroke-width="2.5" fill="url(#bwr)"><path d="M104 62 L74 128 L88 122 L96 136 L112 70Z"/><path d="M116 62 L146 128 L132 122 L124 136 L108 70Z"/>
+    <path d="M108 58 C80 20 30 8 18 30 C8 52 50 74 104 70Z"/><path d="M112 58 C140 20 190 8 202 30 C212 52 170 74 116 70Z"/></g>
+    <g fill="#8e0d14" opacity=".6"><path d="M104 66 C70 60 34 52 30 36 C40 48 70 58 104 62Z"/><path d="M116 66 C150 60 186 52 190 36 C180 48 150 58 116 62Z"/></g>
+    <rect x="96" y="50" width="28" height="26" rx="9" fill="url(#bwr)" stroke="#e3b341" stroke-width="2.5"/><path d="M40 28 C60 22 84 34 100 52" stroke="#ff6a6e" stroke-width="3" fill="none" opacity=".6"/><path d="M180 28 C160 22 136 34 120 52" stroke="#ff6a6e" stroke-width="3" fill="none" opacity=".6"/></svg>`;
+  const BAUBLE=`<svg viewBox="0 0 70 130"><defs><radialGradient id="bbr" cx="38%" cy="35%" r="70%"><stop offset="0" stop-color="#ff7b72"/><stop offset=".45" stop-color="#d11f26"/><stop offset="1" stop-color="#6e0a0f"/></radialGradient><linearGradient id="bbg" x1="0" x2="1"><stop offset="0" stop-color="#a87a20"/><stop offset=".5" stop-color="#f3d27a"/><stop offset="1" stop-color="#8a6416"/></linearGradient></defs>
+    <path d="M35 0 V44" stroke="#c9a55a" stroke-width="1.5"/><path d="M29 44 Q35 36 41 44" stroke="#c9a55a" stroke-width="2" fill="none"/><rect x="26" y="44" width="18" height="10" rx="2" fill="url(#bbg)"/>
+    <circle cx="35" cy="86" r="32" fill="url(#bbr)"/><g stroke="#f6e3a8" stroke-width="2" stroke-linecap="round" opacity=".9"><path d="M35 70 V102 M21 78 L49 94 M21 94 L49 78"/><path d="M31 72 L35 76 L39 72 M31 100 L35 96 L39 100"/></g>
+    <ellipse cx="24" cy="72" rx="7" ry="11" fill="#fff" opacity=".35" transform="rotate(-30 24 72)"/></svg>`;
+  const LANTERN=`<svg viewBox="0 0 60 110"><defs><radialGradient id="lng"><stop offset="0" stop-color="#ffdf8a" stop-opacity=".95"/><stop offset=".5" stop-color="#ffb347" stop-opacity=".35"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient></defs>
+    <circle class="lglow" cx="30" cy="66" r="30" fill="url(#lng)"/><circle cx="30" cy="8" r="6" fill="none" stroke="#2b2118" stroke-width="3"/>
+    <path d="M14 30 L30 16 L46 30Z" fill="#2b2118"/><rect x="12" y="30" width="36" height="6" fill="#3a2d20"/>
+    <rect x="16" y="36" width="28" height="50" fill="#ffe7a8" opacity=".55"/><path d="M16 36 V86 M44 36 V86 M30 36 V86" stroke="#2b2118" stroke-width="3"/>
+    <rect x="26" y="62" width="8" height="20" rx="2" fill="#fff6e0"/><path class="lfl" d="M30 50 Q34 57 32 61 Q30 63 28 61 Q26 57 30 50Z" fill="#ff9d2e"/>
+    <rect x="10" y="86" width="40" height="8" rx="2" fill="#3a2d20"/><path d="M16 36 H44" stroke="#2b2118" stroke-width="3"/></svg>`;
+  const GIFT=`<svg viewBox="0 0 90 80"><defs><linearGradient id="gfg" x1="0" x2="1"><stop offset="0" stop-color="#c58f2a"/><stop offset=".5" stop-color="#f1cf6a"/><stop offset="1" stop-color="#b17d1f"/></linearGradient></defs>
+    <rect x="8" y="34" width="74" height="44" rx="3" fill="url(#gfg)"/><rect x="4" y="26" width="82" height="12" rx="3" fill="#e6b84a"/><rect x="40" y="26" width="10" height="52" fill="#c3171d"/><rect x="4" y="30" width="82" height="5" fill="#c3171d" opacity=".0"/>
+    <path d="M45 26 C30 6 12 12 22 24Z M45 26 C60 6 78 12 68 24Z" fill="#d92026" stroke="#8e0d14" stroke-width="1.5"/><circle cx="45" cy="25" r="5" fill="#b3121a"/></svg>`;
+  const SNOWMAN=`<svg viewBox="0 0 130 190"><defs><radialGradient id="snw" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#ffffff"/><stop offset=".7" stop-color="#eef3f8"/><stop offset="1" stop-color="#c9d4e0"/></radialGradient></defs>
+    <ellipse cx="65" cy="182" rx="44" ry="7" fill="#000" opacity=".18"/>
+    <circle cx="65" cy="146" r="38" fill="url(#snw)"/><circle cx="65" cy="94" r="29" fill="url(#snw)"/><circle cx="65" cy="52" r="22" fill="url(#snw)"/>
+    <g stroke="#5b3a22" stroke-width="3" stroke-linecap="round" fill="none"><path d="M92 90 L120 70 M112 75 L118 62 M107 79 L114 84"/><path d="M38 92 L12 104 M20 100 L10 92"/></g>
+    <g fill="#1b1b1b"><circle cx="58" cy="47" r="2.6"/><circle cx="72" cy="47" r="2.6"/><circle cx="56" cy="60" r="1.5"/><circle cx="60" cy="63" r="1.5"/><circle cx="65" cy="64" r="1.5"/><circle cx="70" cy="63" r="1.5"/><circle cx="74" cy="60" r="1.5"/><circle cx="65" cy="88" r="3"/><circle cx="65" cy="102" r="3"/><circle cx="65" cy="140" r="3.4"/></g>
+    <path d="M65 53 L88 57 L65 58Z" fill="#f07c1b"/>
+    <path d="M44 72 Q65 82 86 72 L86 80 Q65 90 44 80Z" fill="#c3171d"/><g stroke="#fff" stroke-width="2.5"><path d="M52 75 L52 84 M62 77 L62 86 M72 77 L72 86 M80 75 L80 83"/></g>
+    <path d="M76 78 L84 116 L74 118 L68 82Z" fill="#c3171d"/><g stroke="#fff" stroke-width="2.5"><path d="M72 90 L80 89 M73 100 L81 99 M74 110 L82 109"/></g>
+    <rect x="42" y="30" width="46" height="6" rx="2" fill="#1b1b1b"/><rect x="49" y="6" width="32" height="26" rx="2" fill="#222"/><rect x="49" y="24" width="32" height="6" fill="#c3171d"/>
+    <g transform="translate(70 18) scale(.28)">${HOLLY.replace(/<\/?svg[^>]*>/g,'')}</g></svg>`;
+  const lay=document.createElement('div');lay.className='xdeco';scr.appendChild(lay);
+  const put=(host,svg,css)=>{const e=document.createElement('div');e.className='xd';e.innerHTML=svg;Object.assign(e.style,css);host.appendChild(e);return e;};
+  const drawFrame=()=>{lay.querySelectorAll('.xframe').forEach(e=>e.remove());
+    const W=scr.clientWidth,H=scr.clientHeight,u=H/100,pad=u*1.5;if(!W||!H)return;let g='',l='';
+    const along=(x0,y0,x1,y1,n)=>{for(let i=0;i<=n;i++){const t=i/n,x=x0+(x1-x0)*t,y=y0+(y1-y0)*t;
+      g+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(u*1.05).toFixed(1)}" fill="#173f24"/>`;
+      for(let k=0;k<11;k++){const a=R(0,Math.PI*2),ln=R(u*.8,u*1.9),dx=R(-u*.7,u*.7),dy=R(-u*.7,u*.7);const c=['#14421f','#1f5e33','#2b7a45','#3a8f56','#1a4d2b'][k%5];
+        g+=`<path d="M${(x+dx).toFixed(1)} ${(y+dy).toFixed(1)}l${(Math.cos(a)*ln).toFixed(1)} ${(Math.sin(a)*ln).toFixed(1)}" stroke="${c}" stroke-width="${(u*.32).toFixed(1)}" stroke-linecap="round"/>`;}}};
+    const step=u*.8;
+    along(pad,pad,W-pad,pad,Math.round((W-2*pad)/step));along(pad,H-pad,W-pad,H-pad,Math.round((W-2*pad)/step));
+    along(pad,pad,pad,H-pad,Math.round((H-2*pad)/step));along(W-pad,pad,W-pad,H-pad,Math.round((H-2*pad)/step));
+    // Beeren
+    let b='';for(let i=0;i<38;i++){const s=Math.random()*2*(W+H);let x,y;if(s<W){x=s;y=pad}else if(s<2*W){x=s-W;y=H-pad}else if(s<2*W+H){x=pad;y=s-2*W}else{x=W-pad;y=s-2*W-H}
+      b+=`<circle cx="${x+R(-u,u)}" cy="${y+R(-u,u)}" r="${u*.55}" fill="#c3171d"/><circle cx="${x+R(-u,u)}" cy="${y+R(-u,u)}" r="${u*.45}" fill="#d92026"/>`;}
+    // Lichterkette
+    const lights=[];const per=(W-2*pad)*2+(H-2*pad)*2,nL=64;
+    for(let i=0;i<nL;i++){let s=i/nL*per,x,y;const L1=W-2*pad,L2=H-2*pad;
+      if(s<L1){x=pad+s;y=pad+Math.sin(s/(u*9))*u*.9}else if((s-=L1)<L2){x=W-pad+Math.sin(s/(u*9))*u*.9;y=pad+s}else if((s-=L2)<L1){x=W-pad-s;y=H-pad+Math.sin(s/(u*9))*u*.9}else{s-=L1;x=pad+Math.sin(s/(u*9))*u*.9;y=H-pad-s}
+      lights.push([x,y]);}
+    l=lights.map(([x,y],i)=>`<g class="xl" style="animation-delay:${(-Math.random()*3).toFixed(2)}s"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(u*2.2).toFixed(1)}" fill="url(#xlg)"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(u*.5).toFixed(1)}" fill="#fff4c2"/></g>`).join('');
+    const sv=`<svg class="xframe" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><defs><radialGradient id="xlg"><stop offset="0" stop-color="#ffe7a0" stop-opacity=".95"/><stop offset=".4" stop-color="#ffc35c" stop-opacity=".45"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient></defs><g>${g}</g><g>${b}</g><g>${l}</g></svg>`;
+    lay.insertAdjacentHTML('afterbegin',sv);};
+  let rz,lw=0,lh=0;const redraw=()=>{if(scr.clientWidth!==lw||scr.clientHeight!==lh){lw=scr.clientWidth;lh=scr.clientHeight;drawFrame();}};
+  requestAnimationFrame(redraw);new ResizeObserver(()=>{clearTimeout(rz);rz=setTimeout(redraw,250);}).observe(scr);
+  // feste Deko
+  put(lay,BOW,{left:'calc(50% - 15*var(--u))',top:'calc(-1.2*var(--u))',width:'calc(26*var(--u))'});
+  put(lay,HOLLY,{left:'calc(-1*var(--u))',top:'calc(36*var(--u))',width:'calc(9*var(--u))',transform:'rotate(70deg)'});
+  put(lay,HOLLY,{right:'calc(-.5*var(--u))',bottom:'calc(-.5*var(--u))',width:'calc(9*var(--u))',transform:'rotate(150deg)'});
+  put(lay,HOLLY,{left:'calc(1*var(--u))',bottom:'calc(1*var(--u))',width:'calc(8*var(--u))',transform:'rotate(200deg)'});
+  const cam=document.querySelector('.cam'),q=document.querySelector('.quote');
+  if(cam){put(cam,BAUBLE,{right:'calc(11*var(--u))',top:'0',width:'calc(6*var(--u))',transformOrigin:'50% 0',animation:'xswing 4s ease-in-out infinite alternate'});
+    put(cam,SNOWMAN,{right:'calc(1.2*var(--u))',bottom:'calc(.6*var(--u))',height:'34%',aspectRatio:'130/190'});
+    put(cam,LANTERN,{right:'calc(14.5*var(--u))',bottom:'calc(.8*var(--u))',height:'15%',aspectRatio:'60/110'});}
+  if(q){put(q,LANTERN,{left:'calc(-.6*var(--u))',bottom:'calc(.3*var(--u))',height:'26%',aspectRatio:'60/110'});
+    put(q,GIFT,{right:'calc(.6*var(--u))',bottom:'calc(.4*var(--u))',width:'calc(8*var(--u))'});
+    put(q,HOLLY,{right:'calc(7*var(--u))',bottom:'calc(.2*var(--u))',width:'calc(6*var(--u))'});}
+})();
 
 </script>
 </body>
