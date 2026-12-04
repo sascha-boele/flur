@@ -396,7 +396,7 @@ html.dark .spdevb{background:rgba(255,255,255,.06);border-color:rgba(255,255,255
 .qwrap{flex:1;min-height:0;display:flex;align-items:center;gap:calc(2*var(--u))}
 .qbox{flex:1;min-width:0;height:100%;display:flex;flex-direction:column;justify-content:center;overflow:hidden;transition:opacity .35s,transform .35s}
 .qbox.out{opacity:0;transform:translateY(calc(1*var(--u)))}
-#qtext{margin:0;line-height:1.18;color:var(--ink);quotes:"„" "“";text-wrap:balance}
+#qtext{margin:0;white-space:pre-line;line-height:1.18;color:var(--ink);quotes:"„" "“";text-wrap:balance}
 #qtext::before{content:open-quote;color:var(--y)}#qtext::after{content:close-quote;color:var(--y)}
 #qauth{display:block;margin-top:calc(.6*var(--u));font:600 normal calc(2.1*var(--u)) "Red Hat Text";color:var(--t);text-align:right;letter-spacing:.02em}
 #qauth::before{content:"— "}
@@ -750,7 +750,7 @@ html.skin .quote .qdial{align-self:flex-start;margin-top:calc(2*var(--u))}
 {
 const $=id=>document.getElementById(id);
 // Selbst-Update: alle 2 Minuten prüfen, ob auf GitHub eine neue Version liegt
-const BUILD='84';
+const BUILD='85';
 setInterval(async()=>{try{const t=await (await fetch('./index.html?t='+Date.now(),{cache:'no-store'})).text();
   const m=t.match(/const BUILD='([^']+)'/);if(m&&m[1]!==BUILD){const u=new URL(location.href);u.searchParams.set('v',m[1]);location.replace(u.href);}}catch(e){}},120000);
 const pad=n=>String(n).padStart(2,'0');
@@ -1122,71 +1122,83 @@ pThumb();
   else if(days===0)$('advent').innerHTML=star+'Frohe Weihnachten';})();
 // Spruch des Tages: philosophische Zitate mit Urheber, wechselnde Schriftart, Text füllt die Kachel; Drehrad zeigt einen neuen Spruch
 (()=>{const QUOTES=[
-["Nicht weil es schwer ist, wagen wir es nicht, sondern weil wir es nicht wagen, ist es schwer.","Seneca"],
-["Es ist nicht wenig Zeit, die wir haben, sondern es ist viel Zeit, die wir nicht nutzen.","Seneca"],
-["Wer überall ist, ist nirgends.","Seneca"],
-["Das Glück deines Lebens hängt von der Beschaffenheit deiner Gedanken ab.","Marc Aurel"],
-["Verschwende keine Zeit mehr damit, zu erörtern, was ein guter Mensch ist. Sei einer.","Marc Aurel"],
-["Nicht die Dinge selbst beunruhigen die Menschen, sondern ihre Vorstellungen von den Dingen.","Epiktet"],
-["Ich weiß, dass ich nichts weiß.","Sokrates"],
-["Ein ungeprüftes Leben ist nicht lebenswert.","Sokrates"],
-["Man kann nicht zweimal in denselben Fluss steigen.","Heraklit"],
-["Nichts ist so beständig wie der Wandel.","Heraklit"],
-["Eine Schwalbe macht noch keinen Sommer.","Aristoteles"],
-["Das Ganze ist mehr als die Summe seiner Teile.","Aristoteles"],
-["Der Anfang ist der wichtigste Teil der Arbeit.","Platon"],
-["Glück wohnt nicht im Besitz und nicht im Golde, das Glück ist in der Seele zu Hause.","Demokrit"],
-["Wem genug zu wenig ist, dem ist nichts genug.","Epikur"],
-["Lernen, ohne zu denken, ist vergeblich. Denken, ohne zu lernen, ist gefährlich.","Konfuzius"],
-["Was du nicht willst, dass man dir tu, das füg auch keinem andern zu.","Konfuzius"],
-["Auch die längste Reise beginnt mit dem ersten Schritt.","Laozi"],
-["Wer andere kennt, ist klug. Wer sich selbst kennt, ist weise.","Laozi"],
-["Habe Mut, dich deines eigenen Verstandes zu bedienen!","Immanuel Kant"],
-["Der bestirnte Himmel über mir und das moralische Gesetz in mir.","Immanuel Kant"],
-["Es ist nicht genug zu wissen, man muss auch anwenden; es ist nicht genug zu wollen, man muss auch tun.","Johann Wolfgang von Goethe"],
-["Willst du immer weiter schweifen? Sieh, das Gute liegt so nah.","Johann Wolfgang von Goethe"],
-["Edel sei der Mensch, hilfreich und gut.","Johann Wolfgang von Goethe"],
-["Wer fertig ist, dem ist nichts recht zu machen; ein Werdender wird immer dankbar sein.","Johann Wolfgang von Goethe"],
-["Der Mensch ist nur da ganz Mensch, wo er spielt.","Friedrich Schiller"],
-["Wer ein Warum zum Leben hat, erträgt fast jedes Wie.","Friedrich Nietzsche"],
-["Ohne Musik wäre das Leben ein Irrtum.","Friedrich Nietzsche"],
-["Man muss noch Chaos in sich haben, um einen tanzenden Stern gebären zu können.","Friedrich Nietzsche"],
-["Was mich nicht umbringt, macht mich stärker.","Friedrich Nietzsche"],
-["Das Schicksal mischt die Karten, und wir spielen.","Arthur Schopenhauer"],
-["Neun Zehntel unseres Glückes beruhen allein auf der Gesundheit.","Arthur Schopenhauer"],
-["Ich kann freilich nicht sagen, ob es besser werden wird, wenn es anders wird; aber so viel kann ich sagen: Es muss anders werden, wenn es gut werden soll.","Georg Christoph Lichtenberg"],
-["Und jedem Anfang wohnt ein Zauber inne.","Hermann Hesse"],
-["Man muss das Unmögliche versuchen, um das Mögliche zu erreichen.","Hermann Hesse"],
-["Habe Geduld gegen alles Ungelöste in deinem Herzen.","Rainer Maria Rilke"],
-["Philosophieren heißt sterben lernen.","Michel de Montaigne"],
-["Das Herz hat seine Gründe, die der Verstand nicht kennt.","Blaise Pascal"],
-["Alles Unglück der Menschen rührt daher, dass sie nicht ruhig in einem Zimmer bleiben können.","Blaise Pascal"],
-["Wir müssen unseren Garten bestellen.","Voltaire"],
-["Frieden ist nicht die Abwesenheit von Krieg, sondern eine Tugend, eine Geisteshaltung.","Baruch de Spinoza"],
-["Das Leben kann nur rückwärts verstanden, aber nur vorwärts gelebt werden.","Søren Kierkegaard"],
-["Ich denke, also bin ich.","René Descartes"],
-["Wo aber Gefahr ist, wächst das Rettende auch.","Friedrich Hölderlin"],
-["Wohin gehen wir denn? Immer nach Hause.","Novalis"],
-["Musik wird oft nicht schön gefunden, weil sie stets mit Geräusch verbunden.","Wilhelm Busch"],
-["Es ist ein Brauch von alters her: Wer Sorgen hat, hat auch Likör.","Wilhelm Busch"],
-["Phantasie ist wichtiger als Wissen, denn Wissen ist begrenzt.","Albert Einstein"],
-["Das Leben ist wie Fahrradfahren. Um die Balance zu halten, musst du in Bewegung bleiben.","Albert Einstein"],
-["Ich bin Leben, das leben will, inmitten von Leben, das leben will.","Albert Schweitzer"],
-["Man sieht nur mit dem Herzen gut. Das Wesentliche ist für die Augen unsichtbar.","Antoine de Saint-Exupéry"],
-["Es gibt nichts Gutes, außer: Man tut es.","Erich Kästner"],
-["Humor ist der Knopf, der verhindert, dass uns der Kragen platzt.","Joachim Ringelnatz"],
-["Dankbarkeit ist nicht nur die größte aller Tugenden, sondern die Mutter von allen.","Cicero"],
-["In dir muss brennen, was du in anderen entzünden willst.","Augustinus"],
-["Wissen ist Macht.","Francis Bacon"],
-["Mögen hätt' ich schon wollen, aber dürfen hab ich mich nicht getraut.","Karl Valentin"],
-["Ich habe einen ganz einfachen Geschmack: Ich bin immer mit dem Besten zufrieden.","Oscar Wilde"]
+// Moderne Sprüche
+["Kaffee ist die Antwort. Die Frage ist egal.","Flurweisheit"],
+["Heute ist ein guter Tag, um einen guten Tag zu haben.","Flurweisheit"],
+["Erst der Kaffee, dann die Welt.","Flurweisheit"],
+["Mach heute etwas, worüber dein Zukunfts-Ich sich freut.","Flurweisheit"],
+["Nicht perfekt. Aber fertig. Und das zählt.","Flurweisheit"],
+["Akku leer? Erst laden, dann losrennen.","Flurweisheit"],
+["Plan B ist auch ein Plan.","Flurweisheit"],
+["Lächeln kostet nichts – und steht dir super.","Flurweisheit"],
+["Wer früh aufsteht, hat länger Hunger.","Flurweisheit"],
+["Ruhe bewahren und Snacks bereithalten.","Flurweisheit"],
+["Du hast es heute schon bis zur Haustür geschafft. Respekt.","Flurweisheit"],
+["Mut ist, trotzdem loszugehen.","Flurweisheit"],
+["Kleine Schritte sind auch Schritte.","Flurweisheit"],
+["Das WLAN ist stark heute. Du auch.","Flurweisheit"],
+["Handy? Schlüssel? Geldbeutel? Gute Laune?","Checkliste"],
+["Wer lacht, hat mehr vom Tag.","Flurweisheit"],
+["Chaos ist nur Ordnung, die noch nicht weiß, wohin.","Flurweisheit"],
+["Heute wird gerockt – oder wenigstens gelüftet.","Flurweisheit"],
+["Sei die Person, die dein Hund in dir sieht.","Flurweisheit"],
+["Rausgehen lohnt sich. Wiederkommen auch.","Flurweisheit"],
+["Feierabend ist auch ein Ziel.","Flurweisheit"],
+["Einfach machen. Könnte ja gut werden.","Flurweisheit"],
+["Lieber ein bisschen verrückt als komplett langweilig.","Flurweisheit"],
+["Montag ist auch nur ein Tag. Ein bisschen müde, aber ok.","Flurweisheit"],
+["Freitag ist der Montag des Wochenendes.","Flurweisheit"],
+// Reime
+["Ob Regen, Sturm, ob Sonnenschein –\nwer lächelt, lässt die Sorgen sein.","Reim"],
+["Schuhe an und Jacke zu,\ndie Welt da draußen wartet – du!","Reim"],
+["Ist der Kaffee heiß und stark,\nwird es nie ein schlechter Tag.","Reim"],
+["Wer morgens trödelt, kommt zu spät,\nwer abends trödelt – der versteht.","Reim"],
+["Einkaufszettel nicht vergessen,\nsonst gibt's heute nichts zu essen!","Reim"],
+["Hast du Sorgen, groß wie Berge,\nlach sie klein wie sieben Zwerge.","Reim"],
+["Die Tür geht auf, die Tür geht zu –\ndas Schönste hier im Haus bist du.","Reim"],
+["Wer viel lacht, der lebt gesund,\ndas sagt sogar der Familienhund.","Reim"],
+["Mal Sonne, mal Wind, mal Nieselregen –\nwir lassen uns davon nicht bewegen.","Reim"],
+["Heute läuft's, heute klappt's,\nund wenn nicht – dann eben nächstes Mal.","Reim (fast)"],
+["Wer den Schlüssel sucht und flucht,\nhat nicht an der Tür gesucht.","Reim"],
+["Abends müde, morgens wach –\ndazwischen liegt ein gutes Dach.","Reim"],
+["Ein guter Tag beginnt ganz klein:\nmit Kaffee und mit Sonnenschein.","Reim"],
+["Tür auf, Welt rein,\nheute soll's ein guter sein.","Reim"],
+// Witze
+["Was macht ein Pirat am Computer?\nEr drückt die Enter-Taste.","Witz"],
+["Treffen sich zwei Magnete.\nSagt der eine: „Was soll ich heute bloß anziehen?“","Witz"],
+["Warum können Geister so schlecht lügen?\nWeil man durch sie hindurchsieht.","Witz"],
+["Was ist grün und klopft an die Tür?\nEin Klopfsalat.","Witz"],
+["Was sitzt auf dem Baum und winkt?\nEin Huhu.","Witz"],
+["Wie nennt man einen Bumerang, der nicht zurückkommt?\nStock.","Witz"],
+["Was ist orange und läuft durch den Wald?\nEine Wanderine.","Witz"],
+["Was macht ein Clown im Büro?\nFaxen.","Witz"],
+["Warum stehen Störche auf einem Bein?\nWeil sie sonst umfallen würden.","Witz"],
+["Was sagt der große Stift zum kleinen Stift?\n„Wachs-mal-stift!“","Witz"],
+["Welcher Bus hat den Atlantik überquert?\nKolumbus.","Witz"],
+["Was ist rot und schlecht für die Zähne?\nEin Ziegelstein.","Witz"],
+["Was liegt am Strand und spricht undeutlich?\nEine Nuschel.","Witz"],
+["Warum hat der Mathebuch-Autor so viele Probleme?\nEr schreibt sie alle auf.","Witz"],
+["Was ist braun, klebrig und läuft durch die Wüste?\nEin Karamel.","Witz"],
+["Wie heißt ein Spanier ohne Auto?\nCarlos.","Witz"],
+["Was macht eine Wolke mit Juckreiz?\nSie fliegt zum Wolkenkratzer.","Witz"],
+["Was ist weiß und stört beim Essen?\nEine Lawine.","Witz"],
+["Wie nennt man ein verschwundenes Rind?\nOxford.","Witz"],
+["Was ist ein Keks unter einem Baum?\nEin schattiges Plätzchen.","Witz"],
+["Warum gehen Ameisen nicht in die Kirche?\nWeil sie Insekten sind.","Witz"],
+["Kommt ein Pferd in die Bar.\nFragt der Barkeeper: „Warum so ein langes Gesicht?“","Witz"]
 ];
 const XMAS=[
-["Lasst uns froh und munter sein.","Volkslied"],
-["Morgen, Kinder, wird's was geben.","Volkslied"],
-["Advent, Advent, ein Lichtlein brennt.","Volksgut"],
-["Von drauß' vom Walde komm ich her; ich muss euch sagen, es weihnachtet sehr!","Theodor Storm"],
-["Markt und Straßen stehn verlassen, still erleuchtet jedes Haus.","Joseph von Eichendorff"]
+["Plätzchen zählen im Advent nicht. Das ist wissenschaftlich bewiesen.","Flurweisheit"],
+["Lichterkette entwirrt? Dann ist schon Ostern.","Flurweisheit"],
+["Der Weihnachtsmann sieht alles.\nAuch, wer die letzten Kekse gegessen hat.","Flurweisheit"],
+["Es duftet nach Zimt und Tannengrün,\ndie Kerzen auf dem Kranz erglühn.","Reim"],
+["Draußen kalt und drinnen warm,\nPlätzchen, Punsch und Weihnachtscharme.","Reim"],
+["Advent, Advent, die Kerze brennt –\nwer nascht, der hofft, dass's keiner kennt.","Reim"],
+["Schnee vor der Tür, Kakao in der Hand,\nso ist der Winter hier im Land.","Reim"],
+["Wie heißt die Frau des Weihnachtsmanns?\nMary Christmas.","Witz"],
+["Was sagt ein Schneemann zum anderen?\n„Riechst du auch Karotten?“","Witz"],
+["Was macht ein Rentier, wenn es friert?\nEs zieht sich einen Rentier-Pulli an.","Witz"],
+["Welches Gemüse ist im Advent am beliebtesten?\nDer Rosenkohl. Nicht.","Witz"]
 ];
 
   const FONTS=[['Playfair Display','italic 800'],['Lora','italic 700'],['Alfa Slab One','400'],['Caveat','700'],['Dancing Script','700'],['Merriweather','italic 900'],['Abril Fatface','400'],['Josefin Sans','700'],['Pacifico','400'],['Bebas Neue','400']];
@@ -1199,11 +1211,11 @@ const XMAS=[
     t.style.font=st+' 20px "'+fam+'",Georgia,serif';t.textContent=txt;au.textContent=a||'';au.hidden=!a;
     const go=()=>requestAnimationFrame(fit);(document.fonts&&document.fonts.load?document.fonts.load(st+' 20px "'+fam+'"').then(go,go):go());};
   const daily=()=>{const d=new Date(),doy=Math.floor((d-new Date(d.getFullYear(),0,0))/864e5);
-    list=(d.getMonth()===11&&d.getDate()<=26&&doy%3===0)?XMAS:QUOTES;cur=(doy*7)%list.length;fi=doy%FONTS.length;render(cur,fi);};
+    list=(d.getMonth()===11&&d.getDate()<=26&&doy%2===0)?XMAS:QUOTES;cur=(doy*7)%list.length;fi=doy%FONTS.length;render(cur,fi);};
   let day=new Date().getDate();daily();
   setInterval(()=>{const d=new Date().getDate();if(d!==day){day=d;daily();}},60000);
   $('qdial').addEventListener('click',()=>{const b=$('qdial');b.classList.remove('spin');void b.offsetWidth;b.classList.add('spin');
-    box.classList.add('out');list=QUOTES;let n;do{n=Math.floor(Math.random()*list.length);}while(n===cur&&list.length>1);cur=n;
+    box.classList.add('out');{const d=new Date();list=(d.getMonth()===11&&d.getDate()<=26)?QUOTES.concat(XMAS):QUOTES;}let n;do{n=Math.floor(Math.random()*list.length);}while(n===cur&&list.length>1);cur=n;
     let g;do{g=Math.floor(Math.random()*FONTS.length);}while(g===fi);fi=g;
     setTimeout(()=>{render(cur,fi);setTimeout(()=>box.classList.remove('out'),60);},380);});
   addEventListener('resize',()=>setTimeout(fit,150));new ResizeObserver(()=>fit()).observe(box);})();
