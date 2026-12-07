@@ -562,6 +562,20 @@ html.skin.dark .xsk{filter:brightness(.8)}
 
 html.skin #qauth{margin-right:calc(10*var(--u))}
 html.skin .quote .qdial{align-self:flex-start;margin-top:calc(2*var(--u))}
+
+/* Windrichtung / Wolkenzug auf dem Radar */
+.radar h2 .wind{display:inline-flex;align-items:center;gap:calc(.6*var(--u));pointer-events:none}
+.radar h2 .wind svg{width:calc(2.4*var(--u));height:calc(2.4*var(--u));color:var(--t);flex:none}
+.radar h2 .wind b{font-weight:700;white-space:nowrap}
+.radar h2 .tag{white-space:nowrap}
+.radar h2{justify-content:space-between!important;gap:calc(1*var(--u))}
+.fig{position:relative}
+.windfield{position:absolute;inset:0;pointer-events:none;z-index:450;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(3,1fr);overflow:hidden}
+.windfield i{display:block;place-self:center;width:calc(4*var(--u));height:calc(4*var(--u));transform:rotate(var(--wd,0deg));opacity:.55;
+  background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2 L12 20' stroke='white' stroke-width='2' stroke-linecap='round'/%3E%3Cpath d='M7 7 L12 2 L17 7' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  filter:drop-shadow(0 0 2px rgba(0,0,0,.6));animation:wfl var(--ws,8s) linear infinite}
+.windfield i:nth-child(odd){animation-delay:calc(var(--ws,8s)*-.5)}
+@keyframes wfl{0%{transform:rotate(var(--wd,0deg)) translateY(calc(2*var(--u)));opacity:0}25%{opacity:.6}75%{opacity:.6}100%{transform:rotate(var(--wd,0deg)) translateY(calc(-2*var(--u)));opacity:0}}
 </style>
 </head>
 <body>
@@ -583,8 +597,8 @@ html.skin .quote .qdial{align-self:flex-start;margin-top:calc(2*var(--u))}
 
   <div class="two">
     <section class="card radar">
-      <h2><span></span><span class="tag num" id="rtime">jetzt</span></h2>
-      <div class="fig"><div id="map"></div></div>
+      <h2><span class="tag wind" id="wind" hidden><svg viewBox="0 0 24 24"><g id="windarr"><path d="M12 3 L18 15 L12 12 L6 15Z" fill="currentColor"/></g></svg><b id="windtx"></b></span><span class="tag num" id="rtime">jetzt</span></h2>
+      <div class="fig"><div id="map"></div><div class="windfield" id="windfield"></div></div>
       <div class="legend"></div>
       <div class="slider"><span>−1 h</span><input type="range" id="rng" min="-60" max="120" step="5" value="0" aria-label="Zeit Regenradar"><span>+2 h</span></div>
       <div class="rainbox"><div class="rainhd">Regen nächste Stunden <span>mm</span></div><div class="hours" id="hours"></div></div>
@@ -750,7 +764,7 @@ html.skin .quote .qdial{align-self:flex-start;margin-top:calc(2*var(--u))}
 {
 const $=id=>document.getElementById(id);
 // Selbst-Update: alle 2 Minuten prüfen, ob auf GitHub eine neue Version liegt
-const BUILD='85';
+const BUILD='86';
 setInterval(async()=>{try{const t=await (await fetch('./index.html?t='+Date.now(),{cache:'no-store'})).text();
   const m=t.match(/const BUILD='([^']+)'/);if(m&&m[1]!==BUILD){const u=new URL(location.href);u.searchParams.set('v',m[1]);location.replace(u.href);}}catch(e){}},120000);
 const pad=n=>String(n).padStart(2,'0');
@@ -794,7 +808,7 @@ const icon=(c,day)=>{
   else b=(c>=80?sun:'')+cloud()+drops;return `<svg viewBox="0 0 64 64" aria-hidden="true">${b}</svg>`;};
 const fmt=v=>v.toFixed(1).replace('.',',');
 async function loadWeather(){try{
-  const u=`https://api.open-meteo.com/v1/forecast?latitude=${LAT}&longitude=${LON}&current=temperature_2m,weather_code,is_day&hourly=temperature_2m,precipitation&daily=temperature_2m_max,temperature_2m_min&timezone=Europe%2FBerlin&forecast_days=2`;
+  const u=`https://api.open-meteo.com/v1/forecast?latitude=${LAT}&longitude=${LON}&current=temperature_2m,weather_code,is_day,wind_speed_10m,wind_direction_10m&hourly=temperature_2m,precipitation,wind_speed_700hPa,wind_direction_700hPa&daily=temperature_2m_max,temperature_2m_min&timezone=Europe%2FBerlin&forecast_days=2`;
   const w=await (await fetch(u)).json();const c=w.current;
   $('wt').textContent=Math.round(c.temperature_2m)+'°';$('wfrost').hidden=Math.round(c.temperature_2m)>0;
   $('wc').textContent=(WTXT[c.weather_code]||'');fitHead();
@@ -803,6 +817,13 @@ async function loadWeather(){try{
   let i=h.time.indexOf(key);if(i<0)i=0;i+=1;
   const rows=h.time.slice(i,i+8).map((t,k)=>[+t.slice(11,13),Math.round(h.temperature_2m[i+k]),h.precipitation[i+k]||0]);
   const mx=Math.max(1,...rows.map(r=>r[2]));
+  {// Zugrichtung der Wolken (Wind in ca. 3 km Höhe, sonst Bodenwind)
+   let dir=h.wind_direction_700hPa&&h.wind_direction_700hPa[i-1],spd=h.wind_speed_700hPa&&h.wind_speed_700hPa[i-1];
+   if(dir==null){dir=c.wind_direction_10m;spd=c.wind_speed_10m;}
+   if(dir!=null){const to=(dir+180)%360,R=['N','NO','O','SO','S','SW','W','NW'],nm=R[Math.round(to/45)%8];
+     $('windarr').setAttribute('transform','rotate('+to+' 12 12)');$('windtx').textContent=nm+' · '+Math.round(spd)+' km/h';$('wind').hidden=false;
+     const f=$('windfield');if(!f.childElementCount)f.innerHTML=Array.from({length:12},()=>'<i></i>').join('');
+     f.style.setProperty('--wd',to+'deg');f.style.setProperty('--ws',Math.max(4,Math.min(14,60/Math.max(spd,5)))+'s');}}
   $('hours').innerHTML=rows.map(([hh,t,r])=>`<div class="hc"><small>${r>=.05?fmt(r):''}</small><i><span style="height:${Math.max(r>=.05?6:0,r/mx*100)}%"></span></i><b>${hh}</b><em>${t}°</em></div>`).join('');fitHead();
 }catch(e){$('wc').textContent='Wetter nicht erreichbar';}}
 loadWeather();setInterval(loadWeather,10*60000);
