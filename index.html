@@ -538,8 +538,8 @@ html.xmas .card{box-shadow:0 1px 0 rgba(255,255,255,.95) inset,0 calc(1.2*var(--
 /* Weihnachts-Skin: Vorschaubild als Hintergrund, Live-Kacheln passgenau darin */
 html.skin .screen{display:block!important;padding:0!important;background:url(xmas-skin.jpg) center/100% 100% no-repeat!important}
 html.skin .screen .top{position:absolute!important;left:4.30%!important;top:7.38%!important;width:31.78%!important;height:15.00%!important;margin:0!important;grid-area:auto!important;box-sizing:border-box}
-html.skin .screen .radar{position:absolute!important;left:5.48%!important;top:25.24%!important;width:29.63%!important;height:38.93%!important;margin:0!important;grid-area:auto!important;box-sizing:border-box}
-html.skin .screen .cam{position:absolute!important;left:37.26%!important;top:8.81%!important;width:61.78%!important;height:55.83%!important;margin:0!important;grid-area:auto!important;box-sizing:border-box}
+html.skin .screen .radar{position:absolute!important;left:4.89%!important;top:24.17%!important;width:30.81%!important;height:40.95%!important;margin:0!important;grid-area:auto!important;box-sizing:border-box}
+html.skin .screen .cam{position:absolute!important;left:36.89%!important;top:7.62%!important;width:62.52%!important;height:57.50%!important;margin:0!important;grid-area:auto!important;box-sizing:border-box}
 html.skin .screen .np{position:absolute!important;left:5.48%!important;top:68.45%!important;width:29.63%!important;height:27.26%!important;margin:0!important;grid-area:auto!important;box-sizing:border-box}
 html.skin .screen .cal{position:absolute!important;left:37.48%!important;top:68.81%!important;width:13.56%!important;height:26.31%!important;margin:0!important;grid-area:auto!important;box-sizing:border-box}
 html.skin .screen .quote{position:absolute!important;left:52.96%!important;top:68.45%!important;width:44.37%!important;height:29.64%!important;margin:0!important;grid-area:auto!important;box-sizing:border-box}
@@ -775,7 +775,7 @@ html.skin .quote .qdial{align-self:flex-start;margin-top:calc(2*var(--u))}
 {
 const $=id=>document.getElementById(id);
 // Selbst-Update: alle 2 Minuten prüfen, ob auf GitHub eine neue Version liegt
-const BUILD='88';
+const BUILD='89';
 setInterval(async()=>{try{const t=await (await fetch('./index.html?t='+Date.now(),{cache:'no-store'})).text();
   const m=t.match(/const BUILD='([^']+)'/);if(m&&m[1]!==BUILD){const u=new URL(location.href);u.searchParams.set('v',m[1]);location.replace(u.href);}}catch(e){}},120000);
 const pad=n=>String(n).padStart(2,'0');
