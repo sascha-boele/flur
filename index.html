@@ -576,6 +576,11 @@ html.skin .quote .qdial{align-self:flex-start;margin-top:calc(2*var(--u))}
   filter:drop-shadow(0 0 2px rgba(0,0,0,.6));animation:wfl var(--ws,8s) linear infinite}
 .windfield i:nth-child(odd){animation-delay:calc(var(--ws,8s)*-.5)}
 @keyframes wfl{0%{transform:rotate(var(--wd,0deg)) translateY(calc(2*var(--u)));opacity:0}25%{opacity:.6}75%{opacity:.6}100%{transform:rotate(var(--wd,0deg)) translateY(calc(-2*var(--u)));opacity:0}}
+
+/* Dialoge passen immer auf den Bildschirm, lange Listen scrollen */
+.modal .dlg{max-height:94%;box-sizing:border-box;overflow:auto}
+.modal .sldlg{grid-template-rows:auto minmax(0,1fr) auto auto;overflow:hidden}
+.modal .sldlg .sl{overflow:auto;min-height:0;overscroll-behavior:contain}
 </style>
 </head>
 <body>
@@ -764,7 +769,7 @@ html.skin .quote .qdial{align-self:flex-start;margin-top:calc(2*var(--u))}
 {
 const $=id=>document.getElementById(id);
 // Selbst-Update: alle 2 Minuten prüfen, ob auf GitHub eine neue Version liegt
-const BUILD='86';
+const BUILD='87';
 setInterval(async()=>{try{const t=await (await fetch('./index.html?t='+Date.now(),{cache:'no-store'})).text();
   const m=t.match(/const BUILD='([^']+)'/);if(m&&m[1]!==BUILD){const u=new URL(location.href);u.searchParams.set('v',m[1]);location.replace(u.href);}}catch(e){}},120000);
 const pad=n=>String(n).padStart(2,'0');
@@ -1078,7 +1083,7 @@ function pFit(keep){const r=pc.getBoundingClientRect(),d=devicePixelRatio||1,W=M
   pc.width=W;pc.height=H;px.setTransform(1,0,0,1,0,0);px.fillStyle='#fff';px.fillRect(0,0,W,H);if(old)px.drawImage(old,0,0,W,H);px.setTransform(d,0,0,d,0,0);}
 function pClear(){const d=devicePixelRatio||1;px.setTransform(1,0,0,1,0,0);px.fillStyle='#fff';px.fillRect(0,0,pc.width,pc.height);px.setTransform(d,0,0,d,0,0);}
 function pLoad(){const u=ls.get('flurpaint');if(!u)return;const im=new Image();im.onload=()=>{px.setTransform(1,0,0,1,0,0);px.drawImage(im,0,0,pc.width,pc.height);const d=devicePixelRatio||1;px.setTransform(d,0,0,d,0,0);};im.src=u;}
-pc.addEventListener('pointerdown',e=>{e.preventDefault();pc.setPointerCapture(e.pointerId);const [x,y]=pPos(e);pPush();
+pc.addEventListener('pointerdown',e=>{pDirty=true;e.preventDefault();pc.setPointerCapture(e.pointerId);const [x,y]=pPos(e);pPush();
   if(pFill){pFloodFill(x,y,pCol);return;}
   pSnap=px.getImageData(0,0,pc.width,pc.height);pStroke={pts:[[x,y]],shape:null,w:pErase?pSize*3:pSize};pDraw={x,y};
   px.beginPath();px.arc(x,y,pStroke.w/2,0,Math.PI*2);px.fillStyle=pErase?'#fff':pCol;px.fill();});
@@ -1091,7 +1096,8 @@ pc.addEventListener('pointermove',e=>{if(!pDraw||!pStroke)return;const [x,y]=pPo
   pStroke.pts.push([x,y]);pDraw={x,y};});
 const pUp=()=>{clearTimeout(pHold);pDraw=null;pStroke=null;};pc.addEventListener('pointerup',pUp);pc.addEventListener('pointercancel',pUp);
 const pThumb=()=>{const u=ls.get('flurpaint'),b=$('paintopen');b.classList.toggle('hasimg',!!u);b.style.backgroundImage=u?'url("'+u+'")':'';};
-$('paintopen').addEventListener('click',()=>{$('paintmodal').classList.add('on');pUndo=[];setTimeout(()=>{pFit(false);pClear();pLoad();},60);});
+let pDirty=false;
+$('paintopen').addEventListener('click',()=>{pDirty=false;$('paintmodal').classList.add('on');pUndo=[];setTimeout(()=>{pFit(false);pClear();pLoad();},60);});
 $('px').addEventListener('click',()=>$('paintmodal').classList.remove('on'));
 $('pnew').addEventListener('click',()=>{pPush();pClear();});
 $('psave').addEventListener('click',()=>{const r=pc.getBoundingClientRect(),sc=Math.min(1,1000/r.width),o=document.createElement('canvas');
@@ -1362,6 +1368,11 @@ setInterval(()=>{const n=(shopList||[]).length;$('shopcnt').textContent=n?n:'';}
     const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0);
     ls.set('flurpaint',c.toDataURL('image/jpeg',.88));ls.set('flurnoteid',NOTE.id);pThumb();}catch(e){}};
   im.src=NOTE.src+'?v='+NOTE.id;})();
+
+// Tippen neben den Dialog schließt Einkaufszettel, Schreibfeld und Notizen (Notizen werden dabei gespeichert, falls gemalt wurde)
+[['slmodal',()=>$('slmodal').classList.remove('on')],['shopmodal',()=>shopClose()],
+ ['paintmodal',()=>{if(pDirty)$('psave').click();else $('paintmodal').classList.remove('on');}]].forEach(([id,fn])=>{
+  $(id).addEventListener('click',e=>{if(e.target===$(id))fn();});});
 
 // Spotify: Wiedergabe auf ein anderes Gerät übertragen
 (()=>{const M=document.getElementById('devmodal'),L=document.getElementById('devlist');
