@@ -581,6 +581,12 @@ html.skin .quote .qdial{align-self:flex-start;margin-top:calc(2*var(--u))}
 .modal .dlg{max-height:94%;box-sizing:border-box;overflow:auto}
 .modal .sldlg{grid-template-rows:auto minmax(0,1fr) auto auto;overflow:hidden}
 .modal .sldlg .sl{overflow:auto;min-height:0;overscroll-behavior:contain}
+
+/* Radar: Jetzt-Knopf */
+.slider{align-items:center;grid-template-columns:auto minmax(0,1fr) auto auto!important;display:grid!important}
+.rnow{all:unset;cursor:pointer;flex:none;margin-left:calc(1*var(--u));padding:calc(.5*var(--u)) calc(1.4*var(--u));border-radius:calc(2*var(--u));background:var(--field);color:var(--mute);font:700 calc(1.7*var(--u)) "Red Hat Display";transition:background .2s,color .2s}
+.rnow.on{background:var(--t);color:#fff}
+.rnow:active{filter:brightness(1.15)}
 </style>
 </head>
 <body>
@@ -605,7 +611,7 @@ html.skin .quote .qdial{align-self:flex-start;margin-top:calc(2*var(--u))}
       <h2><span class="tag wind" id="wind" hidden><svg viewBox="0 0 24 24"><g id="windarr"><path d="M12 3 L18 15 L12 12 L6 15Z" fill="currentColor"/></g></svg><b id="windtx"></b></span><span class="tag num" id="rtime">jetzt</span></h2>
       <div class="fig"><div id="map"></div><div class="windfield" id="windfield"></div></div>
       <div class="legend"></div>
-      <div class="slider"><span>−1 h</span><input type="range" id="rng" min="-60" max="120" step="5" value="0" aria-label="Zeit Regenradar"><span>+2 h</span></div>
+      <div class="slider"><span>−1 h</span><input type="range" id="rng" min="-60" max="120" step="5" value="0" aria-label="Zeit Regenradar"><span>+2 h</span><button type="button" class="rnow" id="rnow">Jetzt</button></div>
       <div class="rainbox"><div class="rainhd">Regen nächste Stunden <span>mm</span></div><div class="hours" id="hours"></div></div>
     </section>
   </div>
@@ -769,7 +775,7 @@ html.skin .quote .qdial{align-self:flex-start;margin-top:calc(2*var(--u))}
 {
 const $=id=>document.getElementById(id);
 // Selbst-Update: alle 2 Minuten prüfen, ob auf GitHub eine neue Version liegt
-const BUILD='87';
+const BUILD='88';
 setInterval(async()=>{try{const t=await (await fetch('./index.html?t='+Date.now(),{cache:'no-store'})).text();
   const m=t.match(/const BUILD='([^']+)'/);if(m&&m[1]!==BUILD){const u=new URL(location.href);u.searchParams.set('v',m[1]);location.replace(u.href);}}catch(e){}},120000);
 const pad=n=>String(n).padStart(2,'0');
@@ -890,21 +896,30 @@ let base=null,last=0,idle;
 const map=L.map('map',{zoomControl:false,attributionControl:false,dragging:true,scrollWheelZoom:false,doubleClickZoom:true,minZoom:6,maxZoom:10}).setView([LAT,LON],8);
 L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{attribution:'Karte © Esri, Radar © DWD',maxZoom:18,className:'sat'}).addTo(map);
 L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',{maxZoom:18,opacity:.7,zIndex:6}).addTo(map);
-const rad=L.tileLayer.wms(WMS,{layers:'dwd:Niederschlagsradar',format:'image/png',transparent:true,opacity:.8,version:'1.3.0',tileSize:512,zIndex:5}).addTo(map);
+// Puffer: für jeden Schieber-Schritt eine eigene, vorab geladene Radar-Ebene – Umschalten nur über die Deckkraft
+const FR=new Map();let curM=0;
+const tIso=m=>new Date(base.getTime()+m*60000).toISOString().replace('.000','');
+const mkFrame=m=>{let l=FR.get(m);const t=tIso(m);
+  if(!l){l=L.tileLayer.wms(WMS,{layers:'dwd:Niederschlagsradar',format:'image/png',transparent:true,opacity:m===curM?.8:0,version:'1.3.0',tileSize:512,zIndex:5,time:t,keepBuffer:4,updateWhenIdle:false});l._t=t;l.addTo(map);FR.set(m,l);}
+  else if(l._t!==t){l._t=t;l.setParams({time:t});}
+  return l;};
+let fillT;const fillFrames=()=>{clearTimeout(fillT);const order=[0];for(let k=5;k<=120;k+=5){if(k<=60)order.push(-k);order.push(k);}
+  let i=0;const step=()=>{if(!base)return;mkFrame(order[i++]);if(i<order.length)fillT=setTimeout(step,120);};step();};
 L.marker([LAT,LON],{icon:L.divIcon({className:'pin',iconSize:[10,10]}),interactive:false}).addTo(map);
 L.marker([LAT,LON],{icon:L.divIcon({className:'pinl',html:'Lingen',iconSize:null,iconAnchor:[-10,11]}),interactive:false}).addTo(map);
 new ResizeObserver(()=>map.invalidateSize()).observe($('map'));
 const setT=m=>{if(!base)return;const d=new Date(base.getTime()+m*60000);
-  rad.setParams({time:d.toISOString().replace('.000','')});
+  const nl=mkFrame(m);FR.forEach((l,k)=>l.setOpacity(k===m?.8:0));curM=m;$('rnow').classList.toggle('on',m!==0);
   const lbl=m===0?'jetzt':(m>0?'Prognose +'+m+' min':m+' min');
   $('rtime').textContent=lbl+' · '+pad(d.getHours())+':'+pad(d.getMinutes());};
 async function loadRadarTime(){try{
   const t=await (await fetch('https://maps.dwd.de/geoserver/dwd/Niederschlagsradar/ows?service=WMS&version=1.3.0&request=GetCapabilities&t='+Date.now())).text();
   const blk=t;
   const m=blk.match(/name="REFERENCE_TIME" default="([^"]+)"/)||blk.match(/name="time"[^>]*>[^/]+\/([^/]+)\//);
-  const ref=new Date(m[1]);if(!base||ref>base){base=ref;setT(+$('rng').value);}
-}catch(e){if(!base){base=new Date(Math.floor((Date.now()-10*60000)/300000)*300000);setT(0);}}}
+  const ref=new Date(m[1]);if(!base||ref>base){base=ref;setT(+$('rng').value);fillFrames();}
+}catch(e){if(!base){base=new Date(Math.floor((Date.now()-10*60000)/300000)*300000);setT(0);fillFrames();}}}
 loadRadarTime();setInterval(loadRadarTime,5*60000);
+$('rnow').addEventListener('click',()=>{$('rng').value=0;setT(0);clearTimeout(idle);});
 $('rng').addEventListener('input',e=>{setT(+e.target.value);clearTimeout(idle);
   idle=setTimeout(()=>{$('rng').value=0;setT(0);},120000);});
 
