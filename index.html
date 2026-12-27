@@ -587,6 +587,44 @@ html.skin .quote .qdial{align-self:flex-start;margin-top:calc(2*var(--u))}
 .rnow{all:unset;cursor:pointer;flex:none;margin-left:calc(1*var(--u));padding:calc(.5*var(--u)) calc(1.4*var(--u));border-radius:calc(2*var(--u));background:var(--field);color:var(--mute);font:700 calc(1.7*var(--u)) "Red Hat Display";transition:background .2s,color .2s}
 .rnow.on{background:var(--t);color:#fff}
 .rnow:active{filter:brightness(1.15)}
+
+/* ===== Silvester (27.12.–2.1.): Mitternachtsblau mit Gold, Feuerwerk ===== */
+html.nye{--bg:#0b1130;--card:#151c3f;--line:#2b3566;--ink:#f6f0df;--mute:#aeb0cc;--field:#1e2752;--sand:#3b4170;--t:#d9a93a;--y:#f0c75e;--r:#ff7a9a}
+html.nye,html.nye body{background:#060a1c}
+html.nye .screen{background:
+  radial-gradient(1.2px 1.2px at 12% 18%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 33% 8%,#fff 50%,transparent 51%),radial-gradient(1.4px 1.4px at 57% 14%,#ffe9a8 50%,transparent 51%),
+  radial-gradient(1px 1px at 78% 6%,#fff 50%,transparent 51%),radial-gradient(1.2px 1.2px at 91% 22%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 4% 52%,#fff 50%,transparent 51%),
+  radial-gradient(1.3px 1.3px at 97% 60%,#ffe9a8 50%,transparent 51%),radial-gradient(1px 1px at 48% 97%,#fff 50%,transparent 51%),
+  radial-gradient(45% 55% at 10% 0%,rgba(240,199,94,.20),transparent 70%),radial-gradient(40% 50% at 95% 5%,rgba(150,90,220,.28),transparent 70%),
+  radial-gradient(50% 50% at 80% 100%,rgba(60,90,200,.30),transparent 70%),radial-gradient(45% 45% at 20% 100%,rgba(217,169,58,.14),transparent 70%),
+  linear-gradient(165deg,#141a44 0%,#0b1130 55%,#070a20 100%)!important}
+html.nye .card,html.nye .top{background:rgba(20,26,62,.58)!important;-webkit-backdrop-filter:blur(18px) saturate(1.3);backdrop-filter:blur(18px) saturate(1.3);border:1px solid rgba(240,199,94,.22)!important;
+  box-shadow:0 1px 0 rgba(255,255,255,.08) inset,0 calc(1.2*var(--u)) calc(4*var(--u)) rgba(0,0,0,.45),0 0 calc(2.4*var(--u)) rgba(240,199,94,.08)!important}
+html.nye .top{background:none!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none;backdrop-filter:none}
+html.nye .clock,html.nye #wt{color:#fff6dc;text-shadow:0 0 calc(1.6*var(--u)) rgba(240,199,94,.35)}
+html.nye .card h2,html.nye .hlink{color:#e9dfc2}
+html.nye .cal .day{background:rgba(30,39,82,.9)!important}
+html.nye .shopbtn,html.nye .dishes button{background:rgba(255,255,255,.06)!important;border-color:rgba(240,199,94,.18)!important;color:var(--ink)}
+html.nye .hc i{background:rgba(255,255,255,.08)}
+html.nye .advent{color:var(--y)!important}
+html.nye .wifib,html.nye .darkb{color:var(--y)}
+html.nye #qtext::before,html.nye #qtext::after{color:var(--y)}
+html.nye .modal{background:rgba(3,6,20,.6)}
+html.nye .dlg{background:#141b3d;color:var(--ink);border-color:#2b3566}
+html.nye .plus,html.nye .penb,html.nye .save{color:#1a1430}
+.fw{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3500}
+.nyeban{position:absolute;inset:0;display:none;place-items:center;pointer-events:none;z-index:3600}
+.nyeban.on{display:grid}
+.nyeban b{font:900 calc(11*var(--u))/1 "Red Hat Display";color:#fff3c9;text-align:center;text-shadow:0 0 calc(2*var(--u)) rgba(240,199,94,.9),0 0 calc(6*var(--u)) rgba(240,140,60,.6);animation:nyepulse 1.6s ease-in-out infinite alternate}
+.nyeban b small{display:block;font-size:.42em;margin-top:calc(1.5*var(--u));letter-spacing:.06em}
+@keyframes nyepulse{from{transform:scale(.97)}to{transform:scale(1.03)}}
+html.nye .nyestar{position:absolute;pointer-events:none;z-index:3000;color:#f0c75e;animation:nyetw 2.4s ease-in-out infinite alternate}
+@keyframes nyetw{from{opacity:.35;transform:scale(.8) rotate(0)}to{opacity:1;transform:scale(1.15) rotate(20deg)}}
+
+html.nye .tag,html.nye .gear{background:rgba(10,14,40,.82)!important;color:var(--ink)!important;border:1px solid rgba(240,199,94,.25)}
+html.nye .cam{background:#0d1330!important}
+html.nye .cammsg{background:rgba(0,0,0,.25)!important;color:var(--mute)}
+html.nye .np .paint .shopbtn.hasimg{background-color:#fff!important}
 </style>
 </head>
 <body>
@@ -775,7 +813,7 @@ html.skin .quote .qdial{align-self:flex-start;margin-top:calc(2*var(--u))}
 {
 const $=id=>document.getElementById(id);
 // Selbst-Update: alle 2 Minuten prüfen, ob auf GitHub eine neue Version liegt
-const BUILD='89';
+const BUILD='90';
 setInterval(async()=>{try{const t=await (await fetch('./index.html?t='+Date.now(),{cache:'no-store'})).text();
   const m=t.match(/const BUILD='([^']+)'/);if(m&&m[1]!==BUILD){const u=new URL(location.href);u.searchParams.set('v',m[1]);location.replace(u.href);}}catch(e){}},120000);
 const pad=n=>String(n).padStart(2,'0');
@@ -1154,14 +1192,22 @@ pThumb();
   apply();setInterval(apply,30000);})();
 // Winter & Advent: Schneefall (20.11.–6.1.) und Countdown bis Heiligabend
 (()=>{const now=new Date(),y=now.getFullYear(),m=now.getMonth(),d=now.getDate();
-  const season=(m===10&&d>=20)||m===11||(m===0&&d<=6);
+  const season=(m===10&&d>=20)||(m===11&&d<=26);
   if(season){const sn=$('snow');let h='';for(let i=0;i<28;i++){const sz=(2+Math.random()*4).toFixed(1),dur=(14+Math.random()*16).toFixed(1);
     h+=`<i style="left:${(Math.random()*100).toFixed(1)}%;width:${sz}px;height:${sz}px;animation-duration:${dur}s;animation-delay:-${(Math.random()*dur).toFixed(1)}s;--dx:${(Math.random()*60-30).toFixed(0)}px"></i>`;}
     sn.innerHTML=h;}
   const xmas=new Date(y,11,24),days=Math.ceil((xmas-new Date(y,m,d))/864e5);
   const star='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.6 6.3 6.8.5-5.2 4.4 1.6 6.6L12 16.3 6.2 19.8l1.6-6.6L2.6 8.8l6.8-.5z"/></svg>';
   if(days>0&&days<=40)$('advent').innerHTML=star+'noch '+days+(days===1?' Tag':' Tage')+' bis Weihnachten';
-  else if(days===0)$('advent').innerHTML=star+'Frohe Weihnachten';})();
+  else if(days<=0&&days>=-2)$('advent').innerHTML=star+'Frohe Weihnachten';
+  // Silvester: Countdown bis Mitternacht, danach Neujahrsgruß
+  const spark='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1l1.8 6.2L20 9l-6.2 1.8L12 17l-1.8-6.2L4 9l6.2-1.8z"/><circle cx="19" cy="18" r="2"/><circle cx="5" cy="19" r="1.4"/></svg>';
+  const nyeTick=()=>{const n=new Date(),mm=n.getMonth(),dd=n.getDate(),ny=mm===11?n.getFullYear()+1:n.getFullYear();
+    if(mm===11&&dd>=27&&dd<=30){const left=31-dd;$('advent').innerHTML=spark+'noch '+left+(left===1?' Tag':' Tage')+' bis Silvester';}
+    else if(mm===11&&dd===31){const ms=new Date(ny,0,1)-n,h=Math.floor(ms/36e5),mi=Math.floor(ms%36e5/6e4),se=Math.floor(ms%6e4/1e3);
+      $('advent').innerHTML=spark+(h>0?'noch '+h+':'+pad(mi)+' h bis '+ny:'noch '+mi+':'+pad(se)+' min bis '+ny);}
+    else if(mm===0&&dd<=2)$('advent').innerHTML=spark+'Frohes neues Jahr '+n.getFullYear()+'!';};
+  nyeTick();setInterval(nyeTick,1000);})();
 // Spruch des Tages: philosophische Zitate mit Urheber, wechselnde Schriftart, Text füllt die Kachel; Drehrad zeigt einen neuen Spruch
 (()=>{const QUOTES=[
 // Moderne Sprüche
@@ -1229,6 +1275,22 @@ pThumb();
 ["Warum gehen Ameisen nicht in die Kirche?\nWeil sie Insekten sind.","Witz"],
 ["Kommt ein Pferd in die Bar.\nFragt der Barkeeper: „Warum so ein langes Gesicht?“","Witz"]
 ];
+const NYE=[
+["Neues Jahr, neues Glück – und die alten Plätzchen sind auch noch da.","Flurweisheit"],
+["Gute Vorsätze halten am längsten, wenn man sie erst gar nicht fasst.","Flurweisheit"],
+["Das Jahr ist neu, der Kaffee bleibt stark.","Flurweisheit"],
+["365 neue Seiten. Schreib was Schönes drauf.","Flurweisheit"],
+["Mein Vorsatz fürs neue Jahr: 1920×1080.","Witz"],
+["Was sagt die Rakete zur Wunderkerze?\n„Mach dich nicht so klein, du hast auch Funken!“","Witz"],
+["Treffen sich zwei Böller. Sagt der eine: „Lass krachen!“","Witz"],
+["Der Sekt ist kalt, das Blei gegossen,\nwir haben dieses Jahr genossen.","Reim"],
+["Zwölf Schläge noch, dann ist es so weit,\nwillkommen, neue Jahreszeit!","Reim"],
+["Raketen hoch, die Gläser klingen,\nmöge uns das Jahr gelingen!","Reim"],
+["Glück, Gesundheit, Sonnenschein –\nso soll das neue Jahr hier sein.","Reim"],
+["Bleigießen ergab: ein Klumpen. Bedeutet vermutlich Kartoffelsalat.","Flurweisheit"],
+["Prost Neujahr! Und danke, dass du die Schuhe ausgezogen hast.","Flurweisheit"],
+["Vorsatz Nummer eins: weniger Vorsätze.","Flurweisheit"]
+];
 const XMAS=[
 ["Plätzchen zählen im Advent nicht. Das ist wissenschaftlich bewiesen.","Flurweisheit"],
 ["Lichterkette entwirrt? Dann ist schon Ostern.","Flurweisheit"],
@@ -1253,11 +1315,11 @@ const XMAS=[
     t.style.font=st+' 20px "'+fam+'",Georgia,serif';t.textContent=txt;au.textContent=a||'';au.hidden=!a;
     const go=()=>requestAnimationFrame(fit);(document.fonts&&document.fonts.load?document.fonts.load(st+' 20px "'+fam+'"').then(go,go):go());};
   const daily=()=>{const d=new Date(),doy=Math.floor((d-new Date(d.getFullYear(),0,0))/864e5);
-    list=(d.getMonth()===11&&d.getDate()<=26&&doy%2===0)?XMAS:QUOTES;cur=(doy*7)%list.length;fi=doy%FONTS.length;render(cur,fi);};
+    const nyeD=(d.getMonth()===11&&d.getDate()>=27)||(d.getMonth()===0&&d.getDate()<=2);list=nyeD&&doy%2===0?NYE:(d.getMonth()===11&&d.getDate()<=26&&doy%2===0)?XMAS:QUOTES;cur=(doy*7)%list.length;fi=doy%FONTS.length;render(cur,fi);};
   let day=new Date().getDate();daily();
   setInterval(()=>{const d=new Date().getDate();if(d!==day){day=d;daily();}},60000);
   $('qdial').addEventListener('click',()=>{const b=$('qdial');b.classList.remove('spin');void b.offsetWidth;b.classList.add('spin');
-    box.classList.add('out');{const d=new Date();list=(d.getMonth()===11&&d.getDate()<=26)?QUOTES.concat(XMAS):QUOTES;}let n;do{n=Math.floor(Math.random()*list.length);}while(n===cur&&list.length>1);cur=n;
+    box.classList.add('out');{const d=new Date();list=((d.getMonth()===11&&d.getDate()>=27)||(d.getMonth()===0&&d.getDate()<=2))?QUOTES.concat(NYE,NYE):(d.getMonth()===11&&d.getDate()<=26)?QUOTES.concat(XMAS):QUOTES;}let n;do{n=Math.floor(Math.random()*list.length);}while(n===cur&&list.length>1);cur=n;
     let g;do{g=Math.floor(Math.random()*FONTS.length);}while(g===fi);fi=g;
     setTimeout(()=>{render(cur,fi);setTimeout(()=>box.classList.remove('out'),60);},380);});
   addEventListener('resize',()=>setTimeout(fit,150));new ResizeObserver(()=>fit()).observe(box);})();
@@ -1378,7 +1440,8 @@ $('paintlink').addEventListener('click',()=>$('paintopen').click());
 setInterval(()=>{const n=(shopList||[]).length;$('shopcnt').textContent=n?n:'';},2000);
 
 // Einmalig eine vorbereitete Notiz übernehmen (erscheint wie selbst gemalt in der Notizen-Kachel)
-(()=>{const NOTE={id:'advent-2026-2',src:'notiz-advent2.jpg'};if(ls.get('flurnoteid')===NOTE.id)return;
+(()=>{const d0=new Date(),nyeS=(d0.getMonth()===11&&d0.getDate()>=27)||(d0.getMonth()===0&&d0.getDate()<=6);
+  const NOTE=nyeS?{id:'silvester-2026',src:'notiz-silvester.jpg'}:{id:'advent-2026-2',src:'notiz-advent2.jpg'};if(ls.get('flurnoteid')===NOTE.id||ls.get('flurnoteuser')==='1')return;
   const im=new Image();im.onload=()=>{try{const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;
     const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0);
     ls.set('flurpaint',c.toDataURL('image/jpeg',.88));ls.set('flurnoteid',NOTE.id);pThumb();}catch(e){}};
@@ -1539,15 +1602,15 @@ const WALKER = `<svg viewBox="0 0 120 92">${DEER(WALKLEGS)}${NOSE(true)}</svg>`;
       const T=26000;el.animate([{transform:`translateX(${-w}px)`},{transform:`translateX(${W*.45}px)`,offset:.45},{transform:`translateX(${W*.45}px)`,offset:.55},{transform:`translateX(${W+w}px)`}],{duration:T,easing:'linear'}).onfinish=()=>{fx.innerHTML='';busy=false;};
       setTimeout(()=>el.classList.add('stand'),T*.45);setTimeout(()=>el.classList.remove('stand'),T*.55);}};
   const seq=['santa','candles','deer','candles'];let n=0;const pick=()=>seq[n++%seq.length];
-  const season=()=>{const d=new Date(),m=d.getMonth(),t=d.getDate(),h=d.getHours();return ((m===10&&t>=20)||m===11||(m===0&&t<=6))&&h>=7&&h<23;};
+  const season=()=>{const d=new Date(),m=d.getMonth(),t=d.getDate(),h=d.getHours();return ((m===10&&t>=20)||(m===11&&t<=26))&&h>=7&&h<23;};
   const sched=ms=>setTimeout(()=>{if(season()&&!document.hidden)run(pick());sched((2+Math.random())*60000);},ms);
   sched((.5+Math.random()*.5)*60000);
-  const adv=document.getElementById('advent');if(adv){adv.style.cursor='pointer';adv.addEventListener('click',e=>{e.stopPropagation();run(pick());});}
+  const adv=document.getElementById('advent');if(adv){adv.style.cursor='pointer';adv.addEventListener('click',e=>{e.stopPropagation();const d=new Date();if((d.getMonth()===11&&d.getDate()>26)||d.getMonth()===0)return;run(pick());});}
   window.xmasNow=run;})();
 
 
 // Weihnachtsdeko nach Vorlage: Girlande mit Lichterkette, Schleife, Schneekappen, Kugel, Schneemann, Laternen, Geschenk, Stechpalme
-(()=>{const d=new Date(),m=d.getMonth(),t=d.getDate();if(!((m===10&&t>=20)||m===11||(m===0&&t<=6)))return;
+(()=>{const d=new Date(),m=d.getMonth(),t=d.getDate();if(!((m===10&&t>=20)||(m===11&&t<=26)))return;
   document.documentElement.classList.add('xmas');
   const scr=document.querySelector('.screen');
   // Skin nach Vorschau: Hintergrundbild + freigestellte Elemente über den Live-Kacheln
@@ -1624,6 +1687,46 @@ const WALKER = `<svg viewBox="0 0 120 92">${DEER(WALKLEGS)}${NOSE(true)}</svg>`;
     put(q,HOLLY,{right:'calc(7*var(--u))',bottom:'calc(.2*var(--u))',width:'calc(6*var(--u))'});}
 })();
 
+
+// Silvester: Thema, Feuerwerk ab und zu, großes Feuerwerk um Mitternacht
+(()=>{const d=new Date(),m=d.getMonth(),t=d.getDate();if(!((m===11&&t>=27)||(m===0&&t<=2)))return;
+  const root=document.documentElement,scr=document.querySelector('.screen');root.classList.add('nye');root.classList.remove('xmas','skin');
+  const sn=document.getElementById('snow');if(sn)sn.innerHTML='';
+  // funkelnde Sterne in den Ecken
+  [[1.5,6,2.4],[96,4,2],[3,90,1.8],[95,92,2.2],[50,1.2,1.6],[30,3,1.2],[70,2,1.3]].forEach(([x,y,z],i)=>{const e=document.createElement('div');e.className='nyestar';
+    e.innerHTML='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1l1.8 6.2L20 9l-6.2 1.8L12 17l-1.8-6.2L4 9l6.2-1.8z"/></svg>';
+    Object.assign(e.style,{left:x+'%',top:y+'%',width:'calc('+z+'*var(--u))',height:'calc('+z+'*var(--u))',animationDelay:(-i*.7)+'s'});scr.appendChild(e);});
+  const cv=document.createElement('canvas');cv.className='fw';scr.appendChild(cv);const cx=cv.getContext('2d');
+  const ban=document.createElement('div');ban.className='nyeban';scr.appendChild(ban);
+  let P=[],R=[],raf=0,until=0,launchT=0,W=0,H=0,dpr=1;
+  const size=()=>{dpr=Math.min(2,devicePixelRatio||1);W=scr.clientWidth;H=scr.clientHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);};
+  const COLS=[[255,215,90],[255,120,140],[120,200,255],[190,130,255],[140,255,170],[255,255,255],[255,160,60]];
+  const launch=()=>{const c=COLS[Math.floor(Math.random()*COLS.length)];R.push({x:W*(.15+Math.random()*.7),y:H,vx:(Math.random()-.5)*1.2,vy:-(H*.0105+Math.random()*H*.004),ty:H*(.12+Math.random()*.35),c});};
+  const burst=r=>{const n=70+Math.floor(Math.random()*50),sp=1.6+Math.random()*2.2,two=Math.random()<.35?COLS[Math.floor(Math.random()*COLS.length)]:null;
+    for(let i=0;i<n;i++){const a=Math.PI*2*i/n+Math.random()*.1,v=sp*(.55+Math.random()*.6);P.push({x:r.x,y:r.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,dc:.008+Math.random()*.008,c:two&&i%2?two:r.c,tw:Math.random()<.3});}};
+  const frame=ts=>{cx.globalCompositeOperation='destination-out';cx.fillStyle='rgba(0,0,0,.22)';cx.fillRect(0,0,W,H);cx.globalCompositeOperation='lighter';
+    if(ts<until&&ts>launchT){launch();launchT=ts+250+Math.random()*700;}
+    R=R.filter(r=>{r.x+=r.vx;r.y+=r.vy;r.vy+=H*.00012;cx.fillStyle='rgba(255,230,170,.9)';cx.beginPath();cx.arc(r.x,r.y,1.8,0,7);cx.fill();if(r.y<=r.ty||r.vy>=0){burst(r);return false;}return true;});
+    P=P.filter(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.035;p.vx*=.985;p.vy*=.985;p.l-=p.dc;if(p.l<=0)return false;
+      const al=p.tw?(Math.random()<.5?p.l:p.l*.3):p.l;cx.fillStyle=`rgba(${p.c[0]},${p.c[1]},${p.c[2]},${al.toFixed(2)})`;cx.beginPath();cx.arc(p.x,p.y,1.7,0,7);cx.fill();return true;});
+    if(ts<until||R.length||P.length)raf=requestAnimationFrame(frame);else{raf=0;cx.clearRect(0,0,W,H);}};
+  const show=sec=>{size();const now=performance.now();until=Math.max(until,now+sec*1000);if(!raf){launchT=0;raf=requestAnimationFrame(frame);}};
+  window.nyeShow=show;
+  const adv=document.getElementById('advent');if(adv){adv.style.cursor='pointer';adv.addEventListener('click',e=>{e.stopPropagation();show(8);});}
+  // Mitternacht: großes Feuerwerk + Neujahrsgruß
+  let midDone=false;
+  const check=()=>{const n=new Date(),mm=n.getMonth(),dd=n.getDate(),h=n.getHours(),mi=n.getMinutes();
+    const atMid=mm===0&&dd===1&&h===0&&mi<5;
+    if(atMid){if(!midDone){midDone=true;ban.innerHTML='<b>Frohes neues Jahr<small>'+n.getFullYear()+' · Prosit Neujahr!</small></b>';}ban.classList.add('on');show(70);}
+    else ban.classList.remove('on');};
+  setInterval(check,1000);check();
+  // ab und zu ein kleines Feuerwerk (etwa zweimal in fünf Minuten), Silvesterabend häufiger
+  const sched=()=>{const n=new Date(),h=n.getHours(),eve=n.getMonth()===11&&n.getDate()===31&&h>=18;
+    const ok=eve||(h>=7&&h<23)||(n.getMonth()===0&&n.getDate()===1&&h<2);if(ok&&!document.hidden)show(eve?10:6);
+    setTimeout(sched,(eve?(60+Math.random()*60):(120+Math.random()*60))*1000);};
+  setTimeout(sched,(20+Math.random()*30)*1000);
+  addEventListener('resize',()=>{if(raf)size();});
+})();
 </script>
 </body>
 </html>
