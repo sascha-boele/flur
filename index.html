@@ -625,6 +625,28 @@ html.nye .tag,html.nye .gear{background:rgba(10,14,40,.82)!important;color:var(-
 html.nye .cam{background:#0d1330!important}
 html.nye .cammsg{background:rgba(0,0,0,.25)!important;color:var(--mute)}
 html.nye .np .paint .shopbtn.hasimg{background-color:#fff!important}
+
+/* Silvester-Skin nach Vorlage des Nutzers */
+html.nskin .screen{display:block!important;padding:0!important;background:url(nye-skin.jpg) center/100% 100% no-repeat!important}
+html.nskin .screen .top{position:absolute!important;left:1.86%!important;top:3.9%!important;width:32.8%!important;height:14.4%!important;margin:0!important;grid-area:auto!important;box-sizing:border-box}
+html.nskin .screen .radar{position:absolute!important;left:1.86%!important;top:19.12%!important;width:31.37%!important;height:44.4%!important;margin:0!important;grid-area:auto!important;box-sizing:border-box}
+html.nskin .screen .cam{position:absolute!important;left:34.65%!important;top:4.11%!important;width:63.74%!important;height:59.82%!important;margin:0!important;grid-area:auto!important;box-sizing:border-box}
+html.nskin .screen .np{position:absolute!important;left:1.86%!important;top:65.98%!important;width:31.44%!important;height:29.39%!important;margin:0!important;grid-area:auto!important;box-sizing:border-box}
+html.nskin .screen .cal{position:absolute!important;left:34.65%!important;top:65.98%!important;width:14.98%!important;height:29.39%!important;margin:0!important;grid-area:auto!important;box-sizing:border-box}
+html.nskin .screen .quote{position:absolute!important;left:50.99%!important;top:65.98%!important;width:47.4%!important;height:29.39%!important;margin:0!important;grid-area:auto!important;box-sizing:border-box}
+html.nskin .two,html.nskin .mid{display:contents!important}
+html.nskin .sp,html.nskin .nyestar{display:none!important}
+html.nskin .card,html.nskin .top{background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border:0!important;box-shadow:none!important;border-radius:calc(2.6*var(--u))!important}
+html.nskin .card::before{display:none!important}
+html.nskin .np{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:3.6%!important;background:none!important}
+html.nskin .np .card{height:100%}
+html.nskin .cam{background:transparent!important;overflow:hidden}
+html.nskin .cammsg{background:transparent!important}
+html.nskin .radar{overflow:hidden}
+html.nskin .wifib,html.nskin .darkb{background:none!important;box-shadow:none!important;border:0!important}
+html.nskin .wifib{color:#f0c75e!important}html.nskin .darkb{color:#fff6dc!important}
+html.nskin .nglass{position:absolute;left:94.68%;top:48.10%;width:5.32%;height:19.73%;pointer-events:none;z-index:2900}
+html.nskin.dark .screen::before{content:"";position:absolute;inset:0;background:rgba(0,0,8,.35);pointer-events:none;z-index:1}
 </style>
 </head>
 <body>
@@ -813,7 +835,7 @@ html.nye .np .paint .shopbtn.hasimg{background-color:#fff!important}
 {
 const $=id=>document.getElementById(id);
 // Selbst-Update: alle 2 Minuten prüfen, ob auf GitHub eine neue Version liegt
-const BUILD='90';
+const BUILD='91';
 setInterval(async()=>{try{const t=await (await fetch('./index.html?t='+Date.now(),{cache:'no-store'})).text();
   const m=t.match(/const BUILD='([^']+)'/);if(m&&m[1]!==BUILD){const u=new URL(location.href);u.searchParams.set('v',m[1]);location.replace(u.href);}}catch(e){}},120000);
 const pad=n=>String(n).padStart(2,'0');
@@ -1690,7 +1712,7 @@ const WALKER = `<svg viewBox="0 0 120 92">${DEER(WALKLEGS)}${NOSE(true)}</svg>`;
 
 // Silvester: Thema, Feuerwerk ab und zu, großes Feuerwerk um Mitternacht
 (()=>{const d=new Date(),m=d.getMonth(),t=d.getDate();if(!((m===11&&t>=27)||(m===0&&t<=2)))return;
-  const root=document.documentElement,scr=document.querySelector('.screen');root.classList.add('nye');root.classList.remove('xmas','skin');
+  const root=document.documentElement,scr=document.querySelector('.screen');root.classList.add('nye');root.classList.remove('xmas','skin');root.classList.add('nskin');{const g=document.createElement('img');g.className='nglass';g.src='nye-glass.png';g.alt='';scr.appendChild(g);}
   const sn=document.getElementById('snow');if(sn)sn.innerHTML='';
   // funkelnde Sterne in den Ecken
   [[1.5,6,2.4],[96,4,2],[3,90,1.8],[95,92,2.2],[50,1.2,1.6],[30,3,1.2],[70,2,1.3]].forEach(([x,y,z],i)=>{const e=document.createElement('div');e.className='nyestar';
